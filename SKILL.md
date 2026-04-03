@@ -736,6 +736,45 @@ copy "<skill_root>/assets/logo-flat.png" "<project>/assets/logo-flat.png"
 - `pj-layout-sidebar`、`pj-sidebar`——替换框架骨架，**仍报 ERROR**
 - 不带前缀的自定义类（如 `.section-header`、`.timeline-item__meta`）——**仍报 ERROR**（未知类检查无豁免；若需扩展请使用 `pj-*` 前缀）
 
+
+### 2.7 候选组件晋升规则（candidate → canonical）
+
+> **三态治理模型**：`unknown → ERROR`（必须修复）·  `candidate → WARN`（允许并标注）·  `canonical → PASS`（完全受信）
+
+#### 什么是 candidate 组件
+
+- 业务场景中已验证功能价值，但设计尚未定稿（间距 / 颜色方案待评审）
+- 已在 `data/class_registry.json` 中以 `"type": "candidate"` 登记
+- `skill-audit.js` 对其产生 **WARN**（`candidate_classes`），不产生 ERROR
+- **禁止跨项目直接复制**——设计不稳定，复制后难以统一升级
+
+#### 晋升条件（candidate → canonical）
+
+| 晋升门槛 | 说明 |
+|:---|:---|
+| 2+ 独立模板引用 | 组件在两个或以上互相独立的 HTML 页面中被使用，证明需求通用性 |
+| 设计评审通过 | 视觉规范（颜色/间距/圆角/状态变体）已明确并写入组件文档 |
+| CSS 移入 dist | 组件样式进入 `components/src/styles/` 并通过 `npm run build:css` 编译 |
+| 审计 PASS | 在示例模板中运行 `skill-audit.js` 后无 ERROR，candidate_classes 清零 |
+
+#### 当前 candidate 组件清单
+
+| 组件 | 基础类 | 首次出现模板 | 晋升状态 |
+|:---|:---|:---|:---|
+| 设备状态矩阵 | `device-matrix` / `device-card` | b-system-ai-assistant.html | 待第2个模板 |
+| 迷你趋势图 | `stat-sparkline` / `stat-spark` | b-system-ai-assistant.html | 待第2个模板 |
+| 超时进度条 | `overrun-bar` / `overrun-fill` | b-system-ai-assistant.html | 待第2个模板 |
+| 工时标签 | `duration-tag` | b-system-ai-assistant.html | 待第2个模板 |
+| 问题列表行 | `issue-row` | b-system-ai-assistant.html | 待第2个模板 |
+| AI 解决方案步骤 | `ai-solution-steps` / `ai-step-num` | b-system-ai-assistant.html | 待第2个模板 |
+
+#### 使用限制
+
+- 同一项目内可使用 candidate 类，视为稳定约定
+- **禁止**将含 candidate 类的模板直接作为跨项目交付物（应标注"含候选组件，交付前需确认晋升状态"）
+- 若 3 个大版本（v3.x → v6.x）未晋升，自动降级为 `pj-*` 项目前缀类，并从 registry 中移除
+
+
 ## 3. 典型场景组件推荐 (Scenario-Based Recommendation)
 
 ### 3.0 场景-模板应用顺序与三级策略
