@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵境核心 - 左侧导航菜单组件</title>
+    <link rel="stylesheet" href="../../components/dist/lingjing-core-b-system.css">
+    <script src="../../scripts/lucide-umd-500.js"></script>
+
+    <!-- [SHOWCASE ONLY] demo-showcase.css 仅限 examples/ 展示工具使用
+         业务交付页禁止 <style> 块，参见 SKILL.md § 0.0.2 严禁样式污染 -->
+    <link rel="stylesheet" href="../styles/demo-showcase.css">
+</head>
+<body>
+    <div class="b-layout-sidebar">
+        <!-- 左侧导航菜单 -->
+        <aside class="b-sidebar" id="sidebar">
+            <!-- 侧边栏头部 -->
+            <div class="b-sidebar-header">
+                <div class="b-sidebar-logo">
+                    <img src="../../assets/logo-flat.png" alt="灵境" height="32">
+                </div>
+                <div class="b-sidebar-brand">灵境系统</div>
+            </div>
+            
+            <!-- 导航菜单 -->
+            <nav class="b-sidebar-nav">
+                <ul class="b-sidebar-nav-list">
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link active">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">仪表盘</span>
+                        </a>
+                    </li>
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3 9V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 21V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 21V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">任务管理</span>
+                        </a>
+                    </li>
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15C10.9391 15 9.92172 15.4214 9.17157 16.1716C8.42143 16.9217 8 17.9391 8 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3 9V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 21V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 21V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">项目管理</span>
+                        </a>
+                    </li>
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15C10.9391 15 9.92172 15.4214 9.17157 16.1716C8.42143 16.9217 8 17.9391 8 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3 7V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 21V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 21V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">资源管理</span>
+                        </a>
+                    </li>
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">数据分析</span>
+                        </a>
+                    </li>
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 15C15.866 15 19 11.866 19 8C19 4.13401 15.866 1 12 1C8.13401 1 5 4.13401 5 8C5 11.866 8.13401 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 15C12 15 15 21 15 21H9C9 21 12 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 9C13.1046 9 14 8.10457 14 7C14 5.89543 13.1046 5 12 5C10.8954 5 10 5.89543 10 7C10 8.10457 10.8954 9 12 9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">用户管理</span>
+                        </a>
+                    </li>
+                    <li class="b-sidebar-nav-item">
+                        <a href="#" class="b-sidebar-nav-link">
+                            <div class="b-sidebar-nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 15C15.866 15 19 11.866 19 8C19 4.13401 15.866 1 12 1C8.13401 1 5 4.13401 5 8C5 11.866 8.13401 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 15C12 15 15 21 15 21H9C9 21 12 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="b-sidebar-nav-text">团队协作</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- 侧边栏底部 -->
+            <div class="b-sidebar-footer">
+                <button class="b-sidebar-toggle" id="toggleSidebar">
+                    <div class="b-sidebar-toggle-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="b-sidebar-toggle-text">收起侧边栏</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- 主内容区域 -->
+        <main class="b-main">
+            <!-- 顶部标题栏 -->
+            <header class="b-header">
+                <div class="b-header-left">
+                    <!-- 面包屑导航 -->
+                    <nav class="b-breadcrumb">
+                        <span class="b-breadcrumb-item">
+                            <a href="#" class="b-breadcrumb-link">首页</a>
+                        </span>
+                        <span class="b-breadcrumb-separator">/</span>
+                        <span class="b-breadcrumb-item">
+                            <span class="b-breadcrumb-current">导航菜单演示</span>
+                        </span>
+                    </nav>
+                </div>
+                <div class="b-header-right">
+                    <!-- 功能按钮 - Header中不包含收起侧边栏按钮，该功能已在侧边栏底部提供 -->
+                    <button class="btn-icon" title="切换主题" onclick="toggleTheme()">
+                        <i data-lucide="moon"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- 内容区域 -->
+            <div class="b-content">
+                <div class="demo-content">
+                    <div class="demo-header">
+                        <h1 class="demo-title">左侧导航菜单组件</h1>
+                        <p class="demo-description">灵境核心设计系统的左侧导航菜单组件演示，包含完整的交互功能和响应式设计。</p>
+                    </div>
+                    
+                    <div class="demo-section">
+                        <h2 class="section-title">组件特性</h2>
+                        <div class="section-content">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <div class="feature-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">
+                                        <div class="feature-title">流畅的展开/收起动画</div>
+                                        <div class="feature-description">侧边栏展开和收起时具有平滑的过渡动画效果</div>
+                                    </div>
+                                </li>
+                                <li class="feature-item">
+                                    <div class="feature-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">
+                                        <div class="feature-title">响应式设计</div>
+                                        <div class="feature-description">在移动设备上自动切换为抽屉式菜单</div>
+                                    </div>
+                                </li>
+                                <li class="feature-item">
+                                    <div class="feature-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">
+                                        <div class="feature-title">玻璃拟态效果</div>
+                                        <div class="feature-description">采用现代玻璃拟态设计，具有半透明和模糊效果</div>
+                                    </div>
+                                </li>
+                                <li class="feature-item">
+                                    <div class="feature-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">
+                                        <div class="feature-title">深色模式支持</div>
+                                        <div class="feature-description">自动适配深色模式，提供一致的视觉体验</div>
+                                    </div>
+                                </li>
+                                <li class="feature-item">
+                                    <div class="feature-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">
+                                        <div class="feature-title">完整的交互反馈</div>
+                                        <div class="feature-description">包含悬停、激活等状态的视觉反馈</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-section">
+                        <h2 class="section-title">使用说明</h2>
+                        <div class="section-content">
+                            <p>左侧导航菜单组件是灵境核心设计系统中的重要组成部分，适用于管理系统、数据平台等B端项目。通过点击底部的收起按钮，可以切换侧边栏的展开/收起状态。在移动设备上，侧边栏会自动切换为抽屉式菜单。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 移动端遮罩层 -->
+    <div class="b-sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // 侧边栏切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            
+            // 切换侧边栏展开/收起
+            toggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('collapsed');
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                toggleBtn.querySelector('.b-sidebar-toggle-text').textContent = isCollapsed ? '展开侧边栏' : '收起侧边栏';
+            });
+            
+            // 点击遮罩层关闭侧边栏（移动端）
+            sidebarOverlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            });
+            
+            // 导航链接点击事件
+            const navLinks = document.querySelectorAll('.b-sidebar-nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // 移除所有链接的active类
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    // 添加当前链接的active类
+                    this.classList.add('active');
+                    
+                    // 在移动端点击链接后关闭侧边栏
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('active');
+                        sidebarOverlay.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

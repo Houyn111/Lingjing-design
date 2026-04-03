@@ -1,0 +1,178 @@
+/*
+ * demo-showcase.css
+ * ============================================================
+ * [仅限 examples/ 内部使用的 showcase 展示基础样式]
+ * 用途：为组件展示页（showcase / sidebar / 图标库）提供演示用
+ *       布局结构（.demo-box, .demo-label, .section-* 等）。
+ *
+ * ⚠️ 反模式说明（Anti-Pattern Notice）
+ * 业务交付页面中禁止使用 <style> 标签定义组件/布局/场景样式。
+ * 本文件存在的唯一理由是为 examples/ 内的展示工具提供最小样式
+ * 支撑，严禁在正式业务页面中仿照此模式添加 <style> 块。
+ * 参见：SKILL.md § 0.0.2 行为黑名单 / 严禁样式污染
+ * ============================================================
+ */
+
+/* ── 基础重置（仅 showcase 需要） ── */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--theme-bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ── 章节容器 ── */
+.section {
+  /* margin-bottom 由父级 b-content 的 gap: var(--spacing-xl) 统一控制，此处不再重复设置 */
+}
+
+.section-header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-primary);
+}
+
+.section-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.section-content {
+  background: var(--bg-card);
+  border: var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Demo 展示容器 ── */
+.demo-box {
+  background: var(--bg-card);
+  border: var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.demo-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.demo-content {
+  /* padding 由父级 b-content 的 padding: var(--spacing-xl) 统一控制，此处不再重复设置 */
+}
+
+.demo-header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.demo-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.demo-description {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.demo-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* ── 按钮展示网格 ── */
+.button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.button-grid .btn-icon i {
+  color: inherit;
+}
+
+/* ── 表单展示网格 ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* ── Feature 列表（sidebar demo 用） ── */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.feature-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-glass-accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-aero-blue);
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-title {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.feature-description {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* ── Toast 容器（showcase 交互演示用） ── */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+/* ── 工具类 ── */
+.hidden {
+  display: none !important;
+}

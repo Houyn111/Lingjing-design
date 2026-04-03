@@ -1,0 +1,66 @@
+/**
+ * Filter Bar
+ * B 端列表/看板页头的筛选区域容器。
+ */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: 0; /* 移除内边距，完全由容器 gap/margin 控制 */
+  margin-bottom: 0;
+}
+
+.filter-bar-main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start; /* 保持输入框顶部对齐 */
+  gap: var(--spacing-md);
+}
+
+.filter-bar-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start; /* 保持按钮顶部对齐 */
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.filter-bar .search-input {
+  flex: 2 1 240px;
+  min-width: 200px;
+}
+
+.filter-bar .filter-select {
+  flex: 1 1 180px;
+  min-width: 150px;
+}
+
+@media (max-width: 1024px) {
+  .filter-bar {
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-bar {
+    padding: var(--spacing-xs);
+  }
+
+  .filter-bar-main {
+    width: 100%;
+  }
+
+  .filter-bar .search-input,
+  .filter-bar .filter-select {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+
+  .filter-bar-extra {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

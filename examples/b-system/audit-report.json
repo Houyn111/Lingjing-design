@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "auditor": "skill-audit.js v1.1.0",
+    "skill_version": "3.0.0"
+  },
+  "file": "examples/b-system/b-system-ai-assistant.html",
+  "page_path": "C:\\Users\\houyn\\Desktop\\UI规范skill迭代\\lingjing-ui-core\\examples\\b-system\\b-system-ai-assistant.html",
+  "scene": "b_system",
+  "timestamp": "2026-04-03T06:35:13.407Z",
+  "pass": true,
+  "summary": {
+    "total_classes": 121,
+    "unknown_classes": 0,
+    "demo_only_classes": 0,
+    "alias_not_normalized": 0,
+    "candidate_classes": 29,
+    "project_scoped_classes": 17,
+    "style_tag_violations": 0,
+    "inline_style_violations": 75,
+    "demo_modifier_leaks": 0,
+    "table_overflow_issues": 0,
+    "frame_shell_missing": 0,
+    "broken_resource_refs": 0,
+    "resource_closure_ok": true,
+    "bare_echarts_init": 0
+  },
+  "fail_items": [
+    {
+      "check": "candidate_classes",
+      "severity": "WARN",
+      "count": 29,
+      "detail": [
+        "ai-solution-steps (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "ai-solution-step (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "ai-step-num (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "stat-sparkline (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "stat-spark (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "stat-spark--error (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "stat-spark--warning (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "stat-spark--success (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "stat-spark--primary (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-matrix (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-card (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-row (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-name (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-metric (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-card--error (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-metric--error (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-card--warning (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-metric--warning (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "device-card--offline (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "issue-row--critical (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "duration-tag (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "duration-tag--long (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "overrun-bar (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "overrun-track (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "overrun-fill (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "overrun-fill--error (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "overrun-pct (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "issue-row--warning (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)",
+        "overrun-fill--warning (candidate 候选组件，业务已验证；设计未完善，禁止跨项目直接复制；晋升条件见 §2.7)"
+      ]
+    },
+    {
+      "check": "project_scoped_classes",
+      "severity": "WARN",
+      "count": 17,
+      "detail": [
+        "pj-b-ai-chat-header (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-chat-header-title (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-chat-header-badge (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-chat-header-status (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-send-btn (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-workspace-main (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-monitor-header (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-monitor-title (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-monitor-subtitle (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-monitor-refresh (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-stat-meta (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-monitor-charts (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-card-body (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-issue-desc (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-issue-desc-sub (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-resolved-mark (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
+        "pj-b-ai-ask-btn (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)"
+      ]
+    },
+    {
+      "check": "inline_style_leak",
+      "severity": "WARN",
+      "count": 75,
+      "detail": [
+        "<span style=\"font-size:var(--font-size-xs);color:var(--theme-text-secondary);mar...",
+        "<i data-lucide=\"moon\" id=\"iconThemeMoon\" style=\"width:14px;height:14px;\">...",
+        "<i data-lucide=\"sun\"  id=\"iconThemeSun\"  style=\"width:14px;height:14px;display:n..."
+      ]
+    }
+  ],
+  "delivery_gate": "PASS — 可继续交付"
+}
