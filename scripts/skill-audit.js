@@ -20,14 +20,17 @@ const path = require('path');
 // ── CLI 参数 ──────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
 if (args.length === 0 || args[0] === '--help') {
-  console.log('Usage: node scripts/skill-audit.js <html-file> [--scene b_system|website|ue5_overlay|presentation]');
+  console.log('Usage: node scripts/skill-audit.js <html-file> [--scene b_system|website|ue5_overlay|presentation] [--task <task_id>]');
   process.exit(0);
 }
 
 const htmlPath = args[0];
 let scene = 'auto';
+let taskId = null;
 const sceneIdx = args.indexOf('--scene');
 if (sceneIdx >= 0 && args[sceneIdx + 1]) scene = args[sceneIdx + 1];
+const taskIdx = args.indexOf('--task');
+if (taskIdx >= 0 && args[taskIdx + 1]) taskId = args[taskIdx + 1];
 
 if (!fs.existsSync(htmlPath)) {
   console.error('[ERROR] File not found:', htmlPath);
@@ -36,7 +39,7 @@ if (!fs.existsSync(htmlPath)) {
 
 const htmlContent = fs.readFileSync(htmlPath, 'utf8');
 
-// ── 加载 class_registry ───────────────────────────────────────────────────
+// ── 加载 class_registry / skill_version ────────────────────────────────────
 const SKILL_ROOT = path.resolve(__dirname, '..');
 const registryPath = path.join(SKILL_ROOT, 'data/class_registry.json');
 if (!fs.existsSync(registryPath)) {
@@ -44,6 +47,113 @@ if (!fs.existsSync(registryPath)) {
   process.exit(1);
 }
 const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8')).classes;
+
+const skillVersionPath = path.join(SKILL_ROOT, 'skill_version.json');
+let skillVersion = null;
+if (fs.existsSync(skillVersionPath)) {
+  try {
+    skillVersion = JSON.parse(fs.readFileSync(skillVersionPath, 'utf8'));
+  } catch (e) {
+    console.warn('[WARN] Failed to parse skill_version.json, 模板分级审计将被跳过:', e.message);
+  }
+}
+
+// ── 模板分级索引与策略检查（基于 skill_version.json）───────────────────────────
+function normalizePathToSkillRoot(absPath) {
+  const rel = path.relative(SKILL_ROOT, path.resolve(absPath));
+  // 统一使用正斜杠，确保与 skill_version.json / template_router.json 中路径一致
+  return rel.replace(/\\/g, '/');
+}
+
+function buildTemplateIndexFromSkillVersion(meta) {
+  const index = {};
+  if (!meta || !meta.examples) return index;
+
+  const buckets = ['canonical', 'candidate', 'demo', 'blacklist', 'limited'];
+  for (const bucket of buckets) {
+    const group = meta.examples[bucket];
+    if (!group) continue;
+
+    Object.keys(group).forEach(sceneId => {
+      const list = group[sceneId];
+      if (!Array.isArray(list)) return;
+      list.forEach(p => {
+        if (!p) return;
+        const normalized = p.replace(/^\.\/?/, '').replace(/\\/g, '/');
+        if (!index[normalized]) {
+          index[normalized] = { categories: new Set(), scenes: new Set() };
+        }
+        index[normalized].categories.add(bucket);
+        index[normalized].scenes.add(sceneId);
+      });
+    });
+  }
+
+  return index;
+}
+
+function computeGradeFromCategories(categoriesSet) {
+  if (!categoriesSet || categoriesSet.size === 0) return 'unknown';
+  if (categoriesSet.has('blacklist')) return 'blacklist';
+  if (categoriesSet.has('demo')) return 'demo';
+  if (categoriesSet.has('canonical')) return 'canonical';
+  if (categoriesSet.has('candidate')) return 'candidate';
+  if (categoriesSet.has('limited')) return 'limited';
+  return 'unknown';
+}
+
+function checkTemplatePolicy(htmlFilePath, sceneId, templateIndex) {
+  const abs = path.resolve(htmlFilePath);
+  const rel = normalizePathToSkillRoot(abs);
+  const entry = templateIndex[rel];
+  const issues = [];
+
+  if (!entry) {
+    return { policy: null, issues };
+  }
+
+  const categoriesSet = entry.categories || new Set();
+  const scenesSet = entry.scenes || new Set();
+  const categories = Array.from(categoriesSet);
+  const scenes = Array.from(scenesSet);
+  const grade = computeGradeFromCategories(categoriesSet);
+
+  // 黑名单模板：一旦命中即 ERROR，禁止出现在审计通过路径
+  if (categoriesSet.has('blacklist')) {
+    issues.push({
+      check: 'template_blacklisted',
+      severity: 'ERROR',
+      detail: [`模板 ${rel} 标记为 blacklist，禁止在任何审计通过路径中使用。`],
+    });
+  }
+
+  // demo-only 模板：仅作为组件/样式展厅，禁止作为业务交付模板
+  if (categoriesSet.has('demo') && !categoriesSet.has('canonical') && !categoriesSet.has('candidate')) {
+    issues.push({
+      check: 'template_demo_only',
+      severity: 'ERROR',
+      detail: [`模板 ${rel} 仅标记为 demo 示例，禁止作为业务交付模板使用。`],
+    });
+  }
+
+  // limited 模板：只允许在登记的 scene 下使用
+  if (categoriesSet.has('limited') && sceneId && sceneId !== 'auto' && scenes.length > 0 && !scenes.includes(sceneId)) {
+    issues.push({
+      check: 'template_scene_mismatch',
+      severity: 'ERROR',
+      detail: [`模板 ${rel} 标记为 limited，仅允许在场景 ${scenes.join(', ')} 使用；当前审计场景为 ${sceneId}。`],
+    });
+  }
+
+  const policy = {
+    path: rel,
+    categories,
+    scene: scenes.length === 1 ? scenes[0] : scenes,
+    grade,
+  };
+
+  return { policy, issues };
+}
 
 // ── 自动判断场景 ──────────────────────────────────────────────────────────
 function detectSceneFromDom(html) {
@@ -265,6 +375,109 @@ function checkFrameShell(html, sceneId) {
   return { required: true, missing };
 }
 
+// ── CHECK 6.b: list → advanced_list 升级 Guard（左侧筛选面板）──────────────
+// Phase 1 约束：当页面属于 b_system 场景时，默认视为 list / dashboard 壳，
+// 如检测到典型高级筛选面板结构（filter-panel / advanced-data-table-side 等），
+// 视为违反 “普通列表误升为高级筛选列表” Guard，由审计直接给出 ERROR。
+// （后续若引入正式的 b_system_advanced_list 模板，可在此处增加白名单。）
+function checkBSystemListGuard(html, sceneId, taskId) {
+  if (sceneId !== 'b_system') return [];
+  // 当任务显式为 b_system_advanced_list 时，不在此处拦截，由高级列表 Guard 负责
+  if (taskId === 'b_system_advanced_list') return [];
+  const hasFilterPanel = html.includes('filter-panel');
+  const hasAdvancedSide = html.includes('advanced-data-table-side') || html.includes('advanced-data-table');
+  if (!hasFilterPanel && !hasAdvancedSide) return [];
+  return [
+    '检测到类似高级筛选面板结构（filter-panel / advanced-data-table-side / advanced-data-table 等）。Phase 1 中，除显式任务 id 为 b_system_advanced_list 外，默认禁止在 list 场景自动生成左侧筛选面板，请改用列表页 + 顶部 search-bar。'
+  ];
+}
+
+// 新 Guard：高级筛选列表任务但缺少高级壳
+function checkBSystemAdvancedListShell(html, sceneId, taskId) {
+  if (sceneId !== 'b_system') return [];
+  if (taskId !== 'b_system_advanced_list') return [];
+  const hasAdvancedRootClass = /class\s*=\s*["'][^"']*advanced-data-table[^"']*["']/.test(html);
+  const hasFilterPanelClass = /class\s*=\s*["'][^"']*filter-panel[^"']*["']/.test(html)
+    || /class\s*=\s*["'][^"']*advanced-data-table-side[^"']*["']/.test(html);
+  if (hasAdvancedRootClass && hasFilterPanelClass) return [];
+  return [
+    '任务 id = b_system_advanced_list，但页面中未检测到典型高级筛选列表壳（advanced-data-table + filter-panel / advanced-data-table-side）。请确认是否应降级为普通 list，或补齐左侧高级筛选面板结构。'
+  ];
+}
+
+// 新 Guard：b_system_detail 误混入 Dashboard 壳
+function checkBSystemDetailGuard(html, sceneId, taskId) {
+  if (sceneId !== 'b_system') return [];
+  if (taskId !== 'b_system_detail') return [];
+  const hasStatsGrid = html.includes('stats-grid');
+  const hasChartsGrid = html.includes('charts-grid');
+  if (!hasStatsGrid && !hasChartsGrid) return [];
+  return [
+    '任务 id = b_system_detail，但页面中检测到 stats-grid / charts-grid 等仪表盘壳。详情页应以单实体信息为主，不应在顶部堆叠 Dashboard KPI 网格；建议拆分为 dashboard + detail 或调整任务类型。'
+  ];
+}
+
+// ── CHECK 6.c: UE5 Mode 2 Guard（禁止 Dock / 双侧固定面板）───────────────
+// 通过文件路径粗略推断 layout_mode：
+//   · 包含 "ue5_overlay_quality_tracking" 视为 Mode 2
+//   · 包含 "ue5_overlay_data_viz" 视为 Mode 1
+//   · 包含 "ue5_overlay_dashboard"（且非 sidepanel_dock / digital_twin）视为 Mode 3
+//   · 包含 "ue5_overlay_sidepanel_dock_layout" 视为 Mode 5
+function detectUe5LayoutModeFromPath(htmlFilePath) {
+  const rel = normalizePathToSkillRoot(htmlFilePath);
+  if (/ue5_overlay_quality_tracking/.test(rel)) return 2;
+  if (/ue5_overlay_data_viz/.test(rel)) return 1;
+  if (/ue5_overlay_sidepanel_dock_layout/.test(rel)) return 5;
+  if (/ue5_overlay_dashboard/.test(rel) && !/digital_twin_overlay_dashboard/.test(rel)) return 3;
+  return null;
+}
+
+function checkUe5Mode2Guard(html, sceneId, htmlFilePath) {
+  if (sceneId !== 'ue5_overlay') return [];
+  const mode = detectUe5LayoutModeFromPath(htmlFilePath);
+  if (mode !== 2) return [];
+  const hasDockClass = /class\s*=\s*["'][^"']*ue5-overlay-bottom-dock[^"']*["']/.test(html)
+    || /class\s*=\s*["'][^"']*ue5-overlay-dock[^"']*["']/.test(html);
+  const hasDoublePinnedPanels = html.includes('pj-ue5-layout-left') && html.includes('pj-ue5-layout-right');
+  const violations = [];
+  if (hasDockClass) {
+    violations.push('layout_mode = 2 的质量追踪页面中检测到 Dock 结构（ue5-overlay-bottom-dock / ue5-overlay-dock），Dock 属于 Mode 5 / 驾驶舱布局特征，违反 Mode 2 Guard：Mode 2 禁止引入 Dock。');
+  }
+  if (hasDoublePinnedPanels) {
+    violations.push('layout_mode = 2 的页面中同时检测到 pj-ue5-layout-left 与 pj-ue5-layout-right 等双侧固定面板标记，这属于 Mode 5 布局特征，违反 Mode 2 Guard。');
+  }
+  return violations;
+}
+
+function checkUe5Mode3Guard(html, sceneId, htmlFilePath) {
+  if (sceneId !== 'ue5_overlay') return [];
+  const mode = detectUe5LayoutModeFromPath(htmlFilePath);
+  if (mode !== 3) return [];
+  const hasAlertCenter = /class\s*=\s*["'][^"']*alert-center[^"']*["']/.test(html);
+  const hasDockClass = html.includes('ue5-overlay-bottom-dock') || html.includes('ue5-overlay-dock');
+  const hasDoublePinnedPanels = html.includes('pj-ue5-layout-left') && html.includes('pj-ue5-layout-right');
+  const violations = [];
+  if (!hasAlertCenter) {
+    violations.push('layout_mode = 3 的页面中未检测到告警中心壳（alert-center），Mode 3 必须具备完整告警中心；请考虑降级为 Mode 2（质量追踪）或补齐告警中心面板结构。');
+  }
+  if (hasDockClass || hasDoublePinnedPanels) {
+    violations.push('layout_mode = 3 的页面中检测到 Dock 或双侧固定面板结构（ue5-overlay-bottom-dock / ue5-overlay-dock / pj-ue5-layout-left + pj-ue5-layout-right），这些属于 Mode 5 / 驾驶舱布局特征，违反 Mode 3 Guard：Mode 3 不应升级为完整驾驶舱。');
+  }
+  return violations;
+}
+
+// 新 Guard：UE5 Mode 1（单 HUD）与 minimal overlay 的边界
+function checkUe5Mode1Guard(html, sceneId, htmlFilePath) {
+  if (sceneId !== 'ue5_overlay') return [];
+  const mode = detectUe5LayoutModeFromPath(htmlFilePath);
+  if (mode !== 1) return [];
+  const hasHud = /class\s*=\s*["'][^"']*topbar-hud[^"']*["']/.test(html);
+  if (hasHud) return [];
+  return [
+    'layout_mode = 1（单 HUD）页面中未检测到 topbar-hud。若需求仅需极简 world-marker 标注、无需任何 HUD，请改用 minimal overlay（如 ue5_overlay_minimal_no_hud.html）；否则请补齐 HUD 或重新评估 Mode。'
+  ];
+}
+
 // ── CHECK 7: 资源引用文件可达性 ──────────────────────────────────────────
 // echarts.min.js v5.6.0 已随技能包一同分发（scripts/echarts.min.js，~1MB）
 const KNOWN_USER_PROVIDED = [];
@@ -324,8 +537,21 @@ const c3 = checkInlineStyles(htmlContent);
 const c4 = checkDemoModifiers(classes);
 const c5 = checkTableOverflow(htmlContent);
 const c6 = checkFrameShell(htmlContent, scene);
+const c6b = checkBSystemListGuard(htmlContent, scene, taskId);
+const c6c = checkUe5Mode2Guard(htmlContent, scene, htmlPath);
+const c6d = checkBSystemAdvancedListShell(htmlContent, scene, taskId);
+const c6e = checkUe5Mode3Guard(htmlContent, scene, htmlPath);
+const c6f = checkBSystemDetailGuard(htmlContent, scene, taskId);
+const c6g = checkUe5Mode1Guard(htmlContent, scene, htmlPath);
 const c7 = checkResourceRefs(refs, htmlPath);
 const c8 = checkBareEchartsInit(htmlContent);
+
+let templatePolicyResult = { policy: null, issues: [] };
+let templateIndex = null;
+if (skillVersion && skillVersion.examples) {
+  templateIndex = buildTemplateIndexFromSkillVersion(skillVersion);
+  templatePolicyResult = checkTemplatePolicy(htmlPath, scene, templateIndex);
+}
 
 // ── 构建报告 ──────────────────────────────────────────────────────────────
 const failItems = [];
@@ -352,10 +578,38 @@ if (c5.length > 0)
   failItems.push({ check: 'table_overflow_missing_container', severity: 'ERROR', count: c5.length, detail: c5 });
 if (c6.required && c6.missing && c6.missing.length > 0)
   failItems.push({ check: 'frame_shell_missing', severity: 'ERROR', count: c6.missing.length, detail: c6.missing });
+if (Array.isArray(c6b) && c6b.length > 0)
+  failItems.push({ check: 'b_system_list_left_filter_panel_forbidden', severity: 'ERROR', count: c6b.length, detail: c6b });
+if (Array.isArray(c6c) && c6c.length > 0)
+  failItems.push({ check: 'ue5_mode2_dock_or_double_panel_forbidden', severity: 'ERROR', count: c6c.length, detail: c6c });
+if (Array.isArray(c6d) && c6d.length > 0)
+  failItems.push({ check: 'b_system_advanced_list_shell_missing', severity: 'ERROR', count: c6d.length, detail: c6d });
+if (Array.isArray(c6e) && c6e.length > 0)
+  failItems.push({ check: 'ue5_mode3_shell_invalid', severity: 'ERROR', count: c6e.length, detail: c6e });
+if (Array.isArray(c6f) && c6f.length > 0)
+  failItems.push({ check: 'b_system_detail_dashboard_shell_forbidden', severity: 'ERROR', count: c6f.length, detail: c6f });
+if (Array.isArray(c6g) && c6g.length > 0)
+  failItems.push({ check: 'ue5_mode1_hud_missing', severity: 'ERROR', count: c6g.length, detail: c6g });
 if (c7.broken.length > 0)
   failItems.push({ check: 'broken_resource_refs', severity: 'ERROR', count: c7.broken.length, detail: c7.broken.map(r => r.path) });
 if (c8.length > 0)
   failItems.push({ check: 'bare_echarts_init', severity: 'ERROR', count: c8.length, detail: c8 });
+
+// 将模板分级策略检查结果纳入 failItems（如 blacklist / demo-only / limited 场景错用）
+if (templatePolicyResult && Array.isArray(templatePolicyResult.issues) && templatePolicyResult.issues.length > 0) {
+  templatePolicyResult.issues.forEach(issue => {
+    const detail = issue.detail || [];
+    const count = issue.count != null
+      ? issue.count
+      : (Array.isArray(detail) ? detail.length : 1);
+    failItems.push({
+      check: issue.check || 'template_policy_violation',
+      severity: issue.severity || 'ERROR',
+      count,
+      detail,
+    });
+  });
+}
 
 const hasErrors = failItems.some(f => f.severity === 'ERROR');
 const pass = !hasErrors;
@@ -382,6 +636,9 @@ const report = {
     broken_resource_refs: c7.broken.length,
     resource_closure_ok: c7.broken.length === 0,
     bare_echarts_init: c8.length,
+    template_grade: templatePolicyResult && templatePolicyResult.policy ? templatePolicyResult.policy.grade : 'unknown',
+    template_categories: templatePolicyResult && templatePolicyResult.policy ? templatePolicyResult.policy.categories : [],
+    template_scene_from_registry: templatePolicyResult && templatePolicyResult.policy ? templatePolicyResult.policy.scene : null,
   },
   fail_items: failItems,
   delivery_gate: pass

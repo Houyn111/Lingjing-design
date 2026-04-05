@@ -7,7 +7,11 @@
   "scripts": {
     "build:css": "node scripts/build-css.js",
     "build:icons": "node scripts/build-lucide-500-final-v2.js",
-    "preview": "echo '打开tools/preview-tool.html使用组件预览工具'"
+    "preview": "echo '打开tools/preview-tool.html使用组件预览工具'",
+    "audit": "node scripts/skill-audit.js",
+    "audit:phase1-regression": "node scripts/run-phase1-regression.js",
+    "show:task-router": "node scripts/show-task-router.js",
+    "show:template-router": "node scripts/show-template-router.js"
   },
   "dependencies": {
     "lucide": "^0.575.0"

@@ -3,48 +3,32 @@
     "auditor": "skill-audit.js v1.1.0",
     "skill_version": "3.0.0"
   },
-  "file": "examples/ue5-overlay/ue5_overlay_sidepanel_dock_layout.html",
-  "page_path": "C:\\Users\\houyn\\Desktop\\UI规范skill迭代\\lingjing-ui-core\\examples\\ue5-overlay\\ue5_overlay_sidepanel_dock_layout.html",
+  "file": "c:\\Users\\houyn\\Desktop\\UI规范skill迭代\\lingjing-ui-core\\examples\\ue5-overlay\\digital_twin_overlay_dashboard.html",
+  "page_path": "c:\\Users\\houyn\\Desktop\\UI规范skill迭代\\lingjing-ui-core\\examples\\ue5-overlay\\digital_twin_overlay_dashboard.html",
   "scene": "ue5_overlay",
-  "timestamp": "2026-04-03T06:54:39.392Z",
+  "timestamp": "2026-04-05T14:46:43.070Z",
   "pass": true,
   "summary": {
-    "total_classes": 70,
+    "total_classes": 129,
     "unknown_classes": 0,
     "demo_only_classes": 0,
     "alias_not_normalized": 0,
     "candidate_classes": 0,
-    "project_scoped_classes": 3,
+    "project_scoped_classes": 0,
     "style_tag_violations": 0,
-    "inline_style_violations": 6,
+    "inline_style_violations": 0,
     "demo_modifier_leaks": 0,
     "table_overflow_issues": 0,
     "frame_shell_missing": "N/A",
     "broken_resource_refs": 0,
     "resource_closure_ok": true,
-    "bare_echarts_init": 0
+    "bare_echarts_init": 0,
+    "template_grade": "candidate",
+    "template_categories": [
+      "candidate"
+    ],
+    "template_scene_from_registry": "ue5_overlay"
   },
-  "fail_items": [
-    {
-      "check": "project_scoped_classes",
-      "severity": "WARN",
-      "count": 3,
-      "detail": [
-        "pj-ue5-layout-left (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
-        "pj-ue5-layout-right (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)",
-        "pj-ue5-timeline (pj-* 项目前缀类，§2.6 允许；确认已使用 CSS token，无硬编码值)"
-      ]
-    },
-    {
-      "check": "inline_style_leak",
-      "severity": "WARN",
-      "count": 6,
-      "detail": [
-        "<img class=\"ue5-overlay-scene-image\" src=\"../../ue5-bg-scene.png\" alt=\"三维场景\"\n   ...",
-        "<div class=\"world-marker world-marker--warning ue5-overlay-layer ue5-overlay-lay...",
-        "<div class=\"world-marker world-marker--info ue5-overlay-layer ue5-overlay-layer-..."
-      ]
-    }
-  ],
+  "fail_items": [],
   "delivery_gate": "PASS — 可继续交付"
 }

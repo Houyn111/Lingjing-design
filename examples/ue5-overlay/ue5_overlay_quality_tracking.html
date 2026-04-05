@@ -37,6 +37,15 @@
     </header>
 
     <section class="ue5-overlay-safe-area ue5-overlay-safe-area--quality" aria-label="质量追踪视图">
+      <!--
+        Mode 2（质量追踪）布局说明：
+          · 顶部 HUD（topbar-hud--quality）承载当前班次质量态势与决策节奏；
+          · 单侧质量详情面板（detail-panel + quality-cause-panel / quality-closure-panel）承载根因与闭环追踪；
+          · world-marker 层在三维场景上标注关键设备/工位簇；
+        Guard 提示：本模板不包含 Dock 或双侧固定面板结构，
+          如 PRD 未明确要求“告警中心 / Dock / 驾驶舱 / 双侧固定面板”，
+          必须保持 Mode 2，不得擅自引入 ue5-overlay-bottom-dock 等 Mode 5 特征。
+      -->
       <div class="topbar-hud topbar-hud--with-sidepanel topbar-hud--quality ue5-overlay-panel ue5-overlay-layer ue5-overlay-layer--hud">
         <div class="topbar-hud__headline">
           <h1 class="topbar-hud__title">当前班次质量态势</h1>
@@ -411,6 +420,30 @@
           </details>
         </div>
       </aside>
+      <div class="ue5-overlay-layer ue5-overlay-layer--marker" aria-label="三维对象标注">
+        <article class="world-marker world-marker--critical world-marker--selected">
+          <div class="world-marker__label">
+            <div class="world-marker__label-top">
+              <span class="world-marker__title">设备簇 · S4 对接扭矩工装</span>
+              <span class="world-marker__status">P1</span>
+            </div>
+            <div class="world-marker__label-bottom">当前班次扭矩复核超窗，需优先复核并解除冻结。</div>
+          </div>
+          <span class="world-marker__line" aria-hidden="true"></span>
+          <span class="world-marker__anchor" aria-hidden="true"></span>
+        </article>
+        <article class="world-marker world-marker--warning">
+          <div class="world-marker__label">
+            <div class="world-marker__label-top">
+              <span class="world-marker__title">设备簇 · 前舱段密封工位</span>
+              <span class="world-marker__status">P2</span>
+            </div>
+            <div class="world-marker__label-bottom">密封重复缺陷，正在等待根因确认。</div>
+          </div>
+          <span class="world-marker__line" aria-hidden="true"></span>
+          <span class="world-marker__anchor" aria-hidden="true"></span>
+        </article>
+      </div>
     </section>
   </main>
 </body>

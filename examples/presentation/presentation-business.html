@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>商务报告模板 - 灵境品牌</title>
     <link rel="stylesheet" href="../../components/dist/lingjing-core-presentation.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../../scripts/lucide-umd-500.js"></script>
 </head>
 <body>
     <div class="presentation-container">
@@ -314,7 +314,9 @@
 
     <script src="../../scripts/presentation-template.js"></script>
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     </script>
 </body>
 </html>

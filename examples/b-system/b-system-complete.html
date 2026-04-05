@@ -292,7 +292,10 @@
                 </div>
 
                 <!-- ============================================
-                     数据表格
+                     数据表格（list 默认列表页示例）
+                     提示：此处 search-bar 是普通 list 页的默认筛选位，
+                     仅当 PRD 明确要求左侧独立筛选面板 / 高级筛选侧栏时，
+                     才应改用 advanced_list 布局，不得因“有筛选条件”就默认升为高级筛选。
                      ============================================ -->
                 <div class="content-card">
                     <div class="card-header">
@@ -303,7 +306,7 @@
                         </button>
                     </div>
 
-                    <!-- 搜索栏 -->
+                    <!-- 顶部筛选条：list 场景下的默认筛选位置（表格上方 search-bar） -->
                     <div class="search-bar">
                         <input type="text" class="search-input" placeholder="搜索用户名称、邮箱...">
                         <select class="filter-select">

@@ -13,7 +13,7 @@
  * - .comparison-card          对比卡片
  */
 
-/* 高级数据表格外层容器 */
+/* 高级数据表格外层容器：默认左主区 + 右侧边区 */
 .advanced-data-table,
 .advanced-table-layout {
   display: grid;
@@ -22,7 +22,19 @@
   align-items: flex-start;
 }
 
-/* 仅表格主体（左侧） */
+/* 兼容同时叠加 content-card 的示例写法，避免 display 被覆盖为 flex */
+.advanced-data-table.content-card,
+.advanced-table-layout.content-card {
+  display: grid;
+}
+
+/* 左侧筛选 + 右侧表格的稳定布局变体 */
+.advanced-data-table--filter-left,
+.advanced-table-layout--filter-left {
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+}
+
+/* 主表格区（通常为宽列） */
 .advanced-data-table-main,
 .advanced-table-layout-main {
   display: flex;
@@ -31,8 +43,7 @@
   min-width: 0;
 }
 
-
-/* 右侧详情 / 筛选区域 */
+/* 侧边区（筛选或详情） */
 .advanced-data-table-side,
 .advanced-table-layout-side {
   display: flex;
@@ -40,7 +51,38 @@
   gap: var(--spacing-md);
   position: sticky;
   top: var(--spacing-md);
+  min-width: 0;
 }
+
+.advanced-data-table--filter-left > .advanced-data-table-side,
+.advanced-table-layout--filter-left > .advanced-table-layout-side {
+  grid-column: 1;
+}
+
+.advanced-data-table--filter-left > .advanced-data-table-main,
+.advanced-table-layout--filter-left > .advanced-table-layout-main {
+  grid-column: 2;
+}
+
+@media (max-width: 1024px) {
+  .advanced-data-table--filter-left,
+  .advanced-table-layout--filter-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advanced-data-table--filter-left > .advanced-data-table-side,
+  .advanced-data-table--filter-left > .advanced-data-table-main,
+  .advanced-table-layout--filter-left > .advanced-table-layout-side,
+  .advanced-table-layout--filter-left > .advanced-table-layout-main {
+    grid-column: auto;
+  }
+
+  .advanced-data-table-side,
+  .advanced-table-layout-side {
+    position: static;
+  }
+}
+
 
 
 /* 表格工具栏 */

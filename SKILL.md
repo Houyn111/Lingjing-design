@@ -12,7 +12,8 @@ metadata:
 
 > **技能定位**: 将灵境设计规范内化为 AI 可理解、可执行的布局与组件调用逻辑。
 > **核心逻辑**: 场景识别 → 模式选择 → 组件编排 → 质量对齐。
-> **当前版本**: v3.1.6（版本唯一真相源：本文件 frontmatter `metadata.version` 字段；`README.md`、`package.json`、`scene_coverage_matrix.yml` 中的版本号均以此为准同步更新，不独立作为权威来源）
+> **当前版本**: v3.0.0（版本唯一真相源：本文件 frontmatter `metadata.version` 字段；`README.md`、`package.json`、`scene_coverage_matrix.yml` 中的版本号均以此为准同步更新，不独立作为权威来源）
+> **当前 Phase 1 优先场景**: `b_system` 与 `ue5_overlay`；其他场景在本版中保持兼容可用，但不作为中间层建设主线。
 
 ---
 
@@ -804,11 +805,11 @@ copy "<skill_root>/assets/logo-flat.png" "<project>/assets/logo-flat.png"
 
 > 以上三级策略适用于 B 端系统、官网、UE5 Overlay、AI 工作台等所有场景；AI 在执行时必须根据需求实际落点判断当前处于哪个 Level，并在摘要中用一句话标明（例如：“本次采用 Level 2：组件与规则编排”）。
 
-| 场景 | 可优先参考的模板 | 更适合的页面类型 |
+| 场景 | 可优先参考的默认模板 / 受限模板 | 更适合的页面类型 |
 | :--- | :--- | :--- |
 | **B 端系统 / 作业后台** | `examples/b-system/b-system-complete.html` | 后台首页、生产计划、列表管理 |
-| **UE5 Web Overlay / 数字孪生叠加层** | `examples/ue5-overlay/ue5_overlay_quality_tracking.html`、`examples/ue5-overlay/ue5_overlay_data_viz.html`、`examples/ue5-overlay/ue5_overlay_engine_test.html` | UE5 Overlay 基线页、数字孪生、图表监控 |
-| **营销 / 企业网站** | `examples/website/website-showcase.html` | 官网首页、落地页、区块拼装 |
+| **UE5 Web Overlay / 数字孪生叠加层** | 默认模板：`examples/ue5-overlay/ue5_overlay_quality_tracking.html`、`examples/ue5-overlay/ue5_overlay_data_viz.html`、`examples/ue5-overlay/ue5_overlay_dashboard.html`；受限测试模板：`examples/ue5-overlay/ue5_overlay_engine_test.html`（仅限 UE5 引擎桥接 / 性能 / world-marker 测试，不进入任务主链） | UE5 Overlay 主线页、数字孪生监控、告警总览 |
+| **营销 / 企业网站** | `examples/website/website-complete.html` | 官网首页、落地页 |
 | **专业演示 / 汇报** | `examples/presentation/presentation-product.html` | 产品展示、商务汇报、项目规划 |
 
 ### 3.0.c 组件缺失扩展规约（Component Gap Protocol）

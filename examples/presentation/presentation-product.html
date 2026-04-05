@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>产品展示模板 - 灵境品牌</title>
     <link rel="stylesheet" href="../../components/dist/lingjing-core-presentation.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../../scripts/lucide-umd-500.js"></script>
 </head>
 <body>
     <div class="presentation-container">
@@ -111,7 +111,7 @@
                     <p class="slide-subtitle">Product Overview</p>
                 </div>
                 <div class="presentation-glass-card width-full">
-                    <div class="grid-2-cols" style="align-items: center;">
+                    <div class="grid-2-cols">
                         <div>
                             <h3 style="font-size: var(--ppt-font-size-h2); font-weight: var(--font-weight-bold); color: var(--theme-text-primary);">重新定义AI交互</h3>
                             <div class="slide-body">
@@ -124,10 +124,11 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="presentation-highlight-box">
-                            <div style="font-size: 80px; font-weight: var(--font-weight-bold); background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">10x</div>
-                            <p style="font-size: var(--font-size-xl); color: var(--theme-text-secondary); margin-top: var(--spacing-sm);">效率提升</p>
+                            <div class="presentation-highlight-box">
+                            <div>10x</div>
+                            <p>效率提升</p>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -207,6 +208,7 @@
                 </div>
             </div>
         </div>
+
 
         <div class="presentation-slide" data-slide="7">
             <div class="slide-content">
@@ -292,7 +294,9 @@
 
     <script src="../../scripts/presentation-template.js"></script>
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     </script>
 </body>
 </html>

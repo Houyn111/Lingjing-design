@@ -369,7 +369,9 @@
 
     <script src="../../scripts/presentation-template.js"></script>
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     </script>
 </body>
 </html>

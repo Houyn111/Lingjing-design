@@ -2,8 +2,8 @@
   "_meta": {
     "description": "灵境 UI Core 技能包版本与产物清单（单一真相源）",
     "source_of_truth": "SKILL.md frontmatter metadata.version",
-    "note": "此文件由人工维护，每次发布时与 SKILL.md / package.json / README.md 同步更新",
-    "last_updated": "2026-03-27"
+    "note": "此文件由人工维护，每次发布时与 SKILL.md / package.json / README.md 同步更新；版本与真值源的总体说明详见 TRUTH_SOURCES.md",
+    "last_updated": "2026-04-05"
   },
   "version": "3.0.0",
   "dist": {
@@ -96,6 +96,14 @@
         "total": 1878
       },
       "rebuild_cmd": "node scripts/build-registry.js"
+    },
+    "task_router": {
+      "file": "data/task_router.json",
+      "description": "任务 → 场景 → 模板推荐路由表"
+    },
+    "template_router": {
+      "file": "data/template_router.json",
+      "description": "模板 → 场景 / 分级 / 使用范围索引（从 scene_coverage_matrix.yml 与 skill_version.json 同步）"
     }
   },
   "scripts": {
@@ -130,9 +138,29 @@
       ],
       "ue5_overlay": [
         "examples/ue5-overlay/ue5_overlay_quality_tracking.html",
-        "examples/ue5-overlay/ue5_overlay_mock_bridge.html",
         "examples/ue5-overlay/ue5_overlay_data_viz.html",
-        "examples/ue5-overlay/ue5_overlay_engine_test.html"
+        "examples/ue5-overlay/ue5_overlay_dashboard.html"
+      ],
+      "website": [
+        "examples/website/website-complete.html"
+      ]
+    },
+    "candidate": {
+      "b_system": [
+        "examples/b-system/b-system-production-plan.html",
+        "examples/b-system/b-system-saas.html"
+      ],
+      "website": [
+      ],
+      "ue5_overlay": [
+        "examples/ue5-overlay/ue5_overlay_sidepanel_dock_layout.html",
+        "examples/ue5-overlay/digital_twin_overlay_dashboard.html",
+        "examples/ue5-overlay/ue5_overlay_minimal_no_hud.html"
+      ],
+      "presentation": [
+        "examples/presentation/presentation-product.html",
+        "examples/presentation/presentation-business.html",
+        "examples/presentation/presentation-planning.html"
       ]
     },
     "demo": {
@@ -145,6 +173,30 @@
       ],
       "shared": [
         "examples/shared/core-icon-library.html"
+      ]
+    },
+    "blacklist": {
+      "b_system": [
+        "examples/b-system/b-system-showcase.html",
+        "examples/b-system/b-system-sidebar.html"
+      ],
+      "ue5_overlay": [
+        "examples/ue5-overlay/ue5_overlay_mock_bridge.html"
+      ],
+      "website": [
+        "examples/website/website-showcase.html"
+      ],
+      "presentation": [
+        "examples/presentation/presentation-work-report.html",
+        "examples/presentation/presentation-minimal.html"
+      ]
+    },
+    "limited": {
+      "ai_assistant": [
+        "examples/b-system/b-system-ai-assistant.html"
+      ],
+      "ue5_overlay": [
+        "examples/ue5-overlay/ue5_overlay_engine_test.html"
       ]
     }
   },

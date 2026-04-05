@@ -264,15 +264,6 @@
           <span class="world-marker__anchor" aria-hidden="true"></span>
         </article>
       </div>
-
-      <div class="ue5-overlay-bottom-dock ue5-overlay-layer ue5-overlay-layer--hud">
-        <div class="ue5-overlay-dock-group">
-          <button class="ue5-overlay-dock-button is-active" type="button" title="主镜头"><i data-lucide="scan-search"></i></button>
-          <button class="ue5-overlay-dock-button" type="button" title="顶视图"><i data-lucide="layout-grid"></i></button>
-          <button class="ue5-overlay-dock-button" type="button" title="自由漫游"><i data-lucide="compass"></i></button>
-        </div>
-        <span class="ue5-overlay-dock-status">系统同步稳定</span>
-      </div>
     </section>
 
   </main>
@@ -281,20 +272,6 @@
     if (window.lucide) {
       window.lucide.createIcons();
     }
-
-    document.querySelectorAll('.topbar-hud__button-group .topbar-hud__button').forEach((button) => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('.topbar-hud__button-group .topbar-hud__button').forEach((item) => item.classList.remove('is-active'));
-        button.classList.add('is-active');
-      });
-    });
-
-    document.querySelectorAll('.ue5-overlay-dock-group .ue5-overlay-dock-button').forEach((button) => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('.ue5-overlay-dock-group .ue5-overlay-dock-button').forEach((item) => item.classList.remove('is-active'));
-        button.classList.add('is-active');
-      });
-    });
   </script>
 </body>
 </html>

@@ -8,20 +8,69 @@
 ## 1. 当前主版本文档（v3.0.0 应优先阅读）
 
 - **核心入口**
-  - `SKILL.md`：当前版本的主执行协议，已按场景重写（website / b-system / presentation / ai-assistant / ops-console 等）。
+  - `SKILL.md`：当前版本的主执行协议，已按场景重写；版本唯一真值源在其 frontmatter 中声明。
   - `README.md`：项目总览与快速开始；版本、结构与链接已对齐 v3.0.0。
+  - `TRUTH_SOURCES.md`：真值源总览，说明版本/场景/模板/类名的权威来源与优先级。
+  - `QUICKSTART_FOR_AGENT.md`：面向 AI 工具的 5 分钟起步卡。
+  - `docs/CLAUDE_CODE_START_HERE.md`：Claude Code 进入本仓库时的首要入口。
 
 - **迭代与风险**
   - `docs/ITERATION_GUIDE.md`：完整迭代路线与模块任务说明，包含 v3.0.0 当前执行进度小节。
   - `docs/HIGH_RISK_FILES_AND_PHASE1_ORDER.md`：高风险文件与处理优先级，仍对当前代码结构有效。
+
 - **代码与产物**
   - `components/dist/lingjing-core-website.css`：网站场景 dist 入口。
   - `components/dist/lingjing-core-b-system.css`：B 端系统场景 dist 入口。
   - `components/dist/lingjing-core-presentation.css`：演示文稿场景 dist 入口。
   - `tools/preview-tool.html`：组件预览与验收工具，已对齐 v3.0.0 场景化组件集。
-  - `examples/*.html`：按场景划分的页面示例（website / b-system / presentation / ai-assistant / ops-console / visualization）。
+  - `examples/*.html`：按场景划分的页面示例（`b_system` / `ue5_overlay` / `website` / `presentation`），并包含 `shared` / `design-system` 等通用辅助目录。
+  - `docs/PHASE1_REGRESSION_BASELINES.md`：Phase 1 回归基线与一键审计说明（b_system list/advanced_list/detail + UE5 Mode 1/2/3/minimal）。
+  - `docs/PHASE1_VALIDATION_REPORT.md`：Phase 1 正式验证报告，沉淀 13 个样例的实际验证结果与阶段结论。
+  - `docs/PHASE1_USABILITY_VALIDATION.md`：Phase 1 真实任务可用度验证记录，聚焦实际使用下的稳定性与可用度。
+  - `docs/PHASE1_GENERATION_PLAYBACK.md`：Phase 1 代表性任务生成回放记录（8 条样本，覆盖 b_system + ue5_overlay 主线）。
+  - `docs/PHASE2_GENERATION_STRESSCHECK.md`：Phase 2 更大样本生成压测记录（20+ 样本，检验主线在更广泛任务下的稳定性）。
+  - `PHASE1_MAINLINE_OPTIMIZATIONS_SUMMARY.md`：Phase 1 主线治理与可用度提升阶段总结（仓库根目录）。
+  - `docs/RELEASE_READINESS_SUMMARY.md`：主线发布准备摘要，串联回归、验证、生成回放与压测结论。
+  - `docs/PRE_RELEASE_CHECKLIST.md`：发版前轻量检查清单（仅作发布前自检，不代表已正式发版）。
 
-> **对 AI 的建议**: 生成页面时，优先读取 `SKILL.md` 与 `scene_coverage_matrix.yml`；若在外部项目中工作，先识别调用方技术栈与目录，再决定输出形态与资源落点；页面落地时应先完成 `Level 1 / Level 2 / Level 3` 判定，并保持 B 端顶部栏 + 左侧菜单、网站顶部栏、UE 顶部 HUD 的框架层强一致；`examples/*.html` 更适合作为结构参考，而不是默认输出目标。
+
+
+
+
+
+> **对 AI 的建议**: 生成页面时，优先读取 `SKILL.md` 与 `scene_coverage_matrix.yml`，并结合 `TRUTH_SOURCES.md` 识别当前版本的真值源；若在外部项目中工作，先识别调用方技术栈与目录，再决定输出形态与资源落点；页面落地时应先完成 `Level 1 / Level 2 / Level 3` 判定，并保持 B 端顶部栏 + 左侧菜单、网站顶部栏的框架层强一致；在 UE5 Overlay 场景下，则必须保留 `ue5-overlay-root` / `ue5-overlay-viewport` / `ue5-overlay-safe-area` 外层骨架，HUD 等模块按场景按需配置；`examples/*.html` 更适合作为结构参考，而不是默认输出目标。
+
+---
+
+## 1.1 当前 Phase 1 执行主线
+
+> 本小节说明**当前阶段（Phase 1）应优先使用的规则与文档主链**，以免 AI 工具在所有场景之间平均发力。
+
+- **优先深做场景**
+  - `b_system` — B 端管理系统 / 作业系统
+  - `ue5_overlay` — UE5 Web Overlay / 数字孪生叠加层
+- **中间层主链相关文档**
+  - `SKILL.md` — 核心执行规约与行为黑名单
+  - `scene_coverage_matrix.yml` — 场景覆盖矩阵（Level、shell、一致性规则）
+  - `TRUTH_SOURCES.md` — 真值源总览
+  - `QUICKSTART_FOR_AGENT.md` — 面向 AI 的快速起步卡
+  - `docs/CLAUDE_CODE_START_HERE.md` — Claude Code 入口说明
+  - `docs/ROUTING_DECISION_PROTOCOL.md` — Phase 1 中间层路由决策协议（b_system + ue5_overlay）
+  - `docs/EXTENSION_GUARD.md` — Phase 1 扩展与升级护栏（b_system + ue5_overlay）
+  - `docs/b-system-layout-playbook.md` — B 端系统布局决策卡
+  - `docs/ue5-overlay-layout-playbook.md` — UE5 Overlay 布局决策卡
+  - `docs/system-template-map.md` — 系统场景模板映射
+  - `docs/ue5-template-map.md` — UE5 场景模板映射
+  - `data/task_router.json` — 任务 → 场景 → 模板的轻量路由
+  - `data/template_router.json` — 模板 → 场景 / 等级 / 使用范围索引
+  - `data/class_registry.json` — 类名真值注册表
+
+
+- **暂按兼容维护的场景**
+  - `website` / `presentation` / `ai_assistant` 仍有对应模板与样式，但当前阶段不作为中间层建设的优先对象；router 与模板只做必要修正，不做扩写。
+
+---
+
 
 
 
