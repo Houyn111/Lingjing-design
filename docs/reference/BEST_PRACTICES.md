@@ -488,9 +488,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 ## 📚 相关文档
 
-- [SKILL.md](SKILL.md) - 主执行协议
-- [scene_coverage_matrix.yml](scene_coverage_matrix.yml) - Level 判定、框架层强一致与 canonical 真相源
-- [CLASS_NAME_REFERENCE.md](CLASS_NAME_REFERENCE.md) - 完整类名清单
+- [SKILL.md](../../SKILL.md) - 主执行协议
+- [scene_coverage_matrix.yml](../../scene_coverage_matrix.yml) - Level 判定、框架层强一致与 canonical 真相源
+- [CLASS_NAME_REFERENCE.md](./CLASS_NAME_REFERENCE.md) - 完整类名清单
 
 ---
 

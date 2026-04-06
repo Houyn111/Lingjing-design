@@ -103,14 +103,16 @@
       "target_type": "feature",
       "keywords_zh": ["功能介绍", "产品特性", "能力一览", "解决方案详情"],
       "routing_notes_zh": [
-        "适用于以产品能力/解决方案模块为主的介绍页，可复用 website-complete 中的特性区块与解决方案卡片。",
+        "适用于以产品能力/解决方案模块为主的介绍页，优先使用 website-feature-solution 作为结构壳。",
         "当需求仍强调“官网首页 / 首屏品牌叙事 + CTA”时，应优先回到 website_landing_marketing。"
       ],
       "preferred_level": "level_1",
       "primary_templates": [
-        "examples/website/website-complete.html"
+        "examples/website/website-feature-solution.html"
       ],
-      "fallback_templates": []
+      "fallback_templates": [
+        "examples/website/website-complete.html"
+      ]
     },
     {
       "id": "website_pricing_page",

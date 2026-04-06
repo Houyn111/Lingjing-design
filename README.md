@@ -7,7 +7,7 @@
 
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](./SKILL.md)
 [![Design System](https://img.shields.io/badge/design-system-brightgreen.svg)](./components/src/styles/01-foundation/variables.css)
-[![Components](https://img.shields.io/badge/components-24-orange.svg)](./docs/COMPONENT_CATALOG.md)
+[![Components](https://img.shields.io/badge/components-24-orange.svg)](./docs/reference/CLASS_NAME_REFERENCE.md)
 
 ---
 
@@ -19,7 +19,7 @@
 
 用户可只用一句简单指令触发本技能（如：`遵循灵境UI规范，完成xxx页面`）；约束执行、自检与回退说明应由技能包内部默认完成，不要求用户额外补充规则。
 
-当任务明确属于 `b_system` 或 `ue5_overlay` 主线时，请优先按以下顺序阅读：`TRUTH_SOURCES.md` → `QUICKSTART_FOR_AGENT.md` → `docs/CLAUDE_CODE_START_HERE.md` → `docs/system-template-map.md` / `docs/ue5-template-map.md`，避免只停留在单一 `SKILL.md` 路径。
+当任务明确属于 `b_system` 或 `ue5_overlay` 主线时，请先读 `SKILL.md` 的 `0.0 / 0.1 / 1.1 / 3.0 / 5.0`，再按 `0.1 按任务阅读顺序` 继续深读 `TRUTH_SOURCES.md`、对应 playbook 与 template map，避免把所有子文档一次性全量读完。
 
 **30 秒执行卡（建议优先命中）**：
 - 先对齐调用方项目结构与技术栈；
@@ -34,7 +34,7 @@
 - 输出附 3 - 5 行摘要（样式入口/关键类/取证/资源落地路径/`chosen_level`）。
 
 - `SKILL.md` 是当前版本唯一主执行协议，`scene_coverage_matrix.yml` 是机器判定真相源；若与其他文档冲突，以这两者为准；
-- 推荐阅读顺序：`0.0 核心执行规约 -> 1.1 场景最小矩阵 -> 3.0 三级策略 -> 5.0 质量清单 -> scene_coverage_matrix.yml`；
+- 推荐阅读顺序：`0.0 核心执行规约 -> 0.1 按任务阅读顺序 -> 1.1 场景最小矩阵 -> 3.0 三级策略 -> 5.0 质量清单 -> scene_coverage_matrix.yml`；
 - `examples/` 用于结构参考与仓库内验证，不是外部项目默认落点；
 - 输出时建议附 3 - 5 行结构化摘要，至少包含 `scene_id / chosen_level / template_match_score / missing_key_modules_count / retained_frame_shell`。
 
@@ -68,24 +68,22 @@ AI：顺带说明样式入口、关键组件类、少量补充样式/脚本、`c
 ```
 lingjing-ui-core/
 ├── SKILL.md                           ← 当前版本的主执行协议
+├── TRUTH_SOURCES.md                   ← 真值源与优先级总览
 ├── README.md                          ← 本文件
-├── components/
-│   ├── dist/                          ← 已打包的样式入口，适合快速接入或示例验证
-│   │   ├── lingjing-core-website.css
-│   │   ├── lingjing-core-b-system.css
-│   │   └── lingjing-core-presentation.css
-│   └── src/styles/                    ← 维护者使用的源码入口
-│       ├── 01-foundation/
-│       ├── 02-components/
-│       ├── 03-layouts/
-│       ├── 04-themes/
-│       └── 05-entry/
+├── scene_coverage_matrix.yml          ← 场景/Level 机器真值源
+├── docs/
+│   ├── DOCS_STATUS_SUMMARY.md         ← 文档导航总入口
+│   ├── REPO_STRUCTURE_GUIDE.md        ← 仓库结构与资产归属说明
+│   ├── operations/                    ← 运行期/护栏/playbook/操作文档
+│   ├── reference/                     ← 地图、索引、查表、实践参考
+│   ├── validation/                    ← 回归/验证/观测留档与生成报告
+│   └── archive/                       ← 历史过程稿与归档笔记
 ├── examples/                          ← 仓库内示例与结构参考，不作为外部项目默认落点
-├── docs/                              ← 文档、分析与历史资料
-├── data/                              ← CSV 数据资源
-├── scripts/                           ← 交互脚本模板
-├── CLASS_NAME_REFERENCE.md            ← 类名参考清单（注意版本说明）
-└── BEST_PRACTICES.md                  ← 常见问题与实践建议
+├── components/                        ← 样式与组件源码/产物
+├── data/                              ← JSON/CSV 真值与索引数据
+├── scripts/                           ← 当前保留的审计脚本 + 浏览器运行时依赖
+├── assets/                            ← 品牌资源、UE5 背景图与已归档的根目录副本
+└── tools/                             ← 预览与辅助工具
 ```
 
 ---
@@ -119,22 +117,28 @@ lingjing-ui-core/
 ### 核心文档（v3.0.0）
 - **[SKILL.md](SKILL.md)** - 当前版本的主执行协议（版本唯一真值源）
 - **[TRUTH_SOURCES.md](TRUTH_SOURCES.md)** - 真值源总览（版本/场景/模板/类名的权威来源说明）
-- **[QUICKSTART_FOR_AGENT.md](QUICKSTART_FOR_AGENT.md)** - 面向 AI 工具的 5 分钟起步卡
-- **[docs/CLAUDE_CODE_START_HERE.md](docs/CLAUDE_CODE_START_HERE.md)** - Claude Code 进入本仓库的首要入口
 - **[docs/DOCS_STATUS_SUMMARY.md](docs/DOCS_STATUS_SUMMARY.md)** - 文档导航与版本状态一览
+- **[docs/REPO_STRUCTURE_GUIDE.md](docs/REPO_STRUCTURE_GUIDE.md)** - 仓库结构、资产归属与降噪后的入口说明
+- **[docs/operations/QUICKSTART_FOR_AGENT.md](docs/operations/QUICKSTART_FOR_AGENT.md)** - 面向 AI 工具的 5 分钟起步卡
+- **[docs/operations/CLAUDE_CODE_START_HERE.md](docs/operations/CLAUDE_CODE_START_HERE.md)** - Claude Code 进入本仓库的首要入口
 
-### 场景专项映射（Phase 1 优先）
-- **[docs/system-template-map.md](docs/system-template-map.md)** - b_system：类型 → 模板 → Level → Shell → 常见误用
-- **[docs/ue5-template-map.md](docs/ue5-template-map.md)** - ue5_overlay：布局模式 → 模板 → Level → Layer → 常见误用
+### 运行与规则主链（Phase 1 优先）
+- **[docs/operations/ROUTING_DECISION_PROTOCOL.md](docs/operations/ROUTING_DECISION_PROTOCOL.md)** - 场景 → 模板 → Level 的决策协议
+- **[docs/operations/EXTENSION_GUARD.md](docs/operations/EXTENSION_GUARD.md)** - stop&ask 与扩展护栏
+- **[docs/operations/b-system-layout-playbook.md](docs/operations/b-system-layout-playbook.md)** - `b_system` 布局决策卡
+- **[docs/operations/ue5-overlay-layout-playbook.md](docs/operations/ue5-overlay-layout-playbook.md)** - `ue5_overlay` 布局决策卡
+- **[docs/reference/system-template-map.md](docs/reference/system-template-map.md)** - `b_system`：类型 → 模板 → Level → Shell → 常见误用
+- **[docs/reference/ue5-template-map.md](docs/reference/ue5-template-map.md)** - `ue5_overlay`：布局模式 → 模板 → Level → Layer → 常见误用
 
 > 当前 Phase 1 优先深做场景：`b_system` 与 `ue5_overlay`；`website` / `presentation` / `ai_assistant` 在本版中保持兼容可用，但不作为治理与中间层建设的主线场景。
 
-### 参考文档（按需阅读）
+### 参考与留档（按需阅读）
 - **[examples/](examples/)** - 仓库内示例与结构参考
-- **[docs/COMPONENT_CATALOG.md](docs/COMPONENT_CATALOG.md)** - 完整组件目录
-- **[docs/CODE_SNIPPETS.md](docs/CODE_SNIPPETS.md)** - 代码片段库
-- **[CLASS_NAME_REFERENCE.md](CLASS_NAME_REFERENCE.md)** - 类名参考清单
-- **[BEST_PRACTICES.md](BEST_PRACTICES.md)** - 常见问题与实践建议
+- **[docs/reference/CLASS_NAME_REFERENCE.md](docs/reference/CLASS_NAME_REFERENCE.md)** - 类名参考清单
+- **[docs/reference/BEST_PRACTICES.md](docs/reference/BEST_PRACTICES.md)** - 常见问题与实践建议
+- **[docs/reference/CODE_SNIPPETS.md](docs/reference/CODE_SNIPPETS.md)** - 代码片段库
+- **[docs/validation/](docs/validation/)** - 回归/验证/观测留档
+- **[docs/archive/](docs/archive/)** - 历史过程稿与归档文档
 
 ---
 

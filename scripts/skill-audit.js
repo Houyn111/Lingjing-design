@@ -204,7 +204,7 @@ const FIX_HINTS = {
   'b-stat-trend':   '💡 b-stat-trend 不存在。请改用 b-stat-change（可加修饰符 --up / --down / --neutral）',
   'b-stat-sub':     '💡 b-stat-sub 不存在。额外说明文字请放在 b-stat-change 内或 <p> 标签中',
   // 全局筛选相关猜测错误
-  'filter-group':   '💡 filter-group 不存在。页面全局筛选栏请使用 search-bar + filter-select 组合，参见 §1.1.b.filter',
+  'filter-group':   '💡 filter-group 不存在。页面全局筛选栏请使用 search-bar + filter-select 组合，参见 SKILL.md §1.3 b_system 深读入口',
   'filter-label':   '💡 filter-label 不存在。filter-select 的标签直接作为 <option> 的 placeholder，或使用 form-label',
   'filter-separator':'💡 filter-separator 不存在。search-bar 内无需分隔符，直接并排放 filter-select',
   'filter-actions': '💡 filter-actions 不存在。按钮直接放在 search-bar 内或使用 action-buttons',
@@ -510,7 +510,7 @@ function checkResourceRefs(refs, htmlFilePath) {
 
 // ── CHECK 8: 裸 echarts.init() 检查 ─────────────────────────────────────
 // 文件中使用了 echarts.init() 但未使用 LingJingChart.init()，视为 ERROR。
-// 根据 §1.1.a.chart 和 §1.1.b.chart：必须经由 LingJingChart.init() 初始化图表。
+// 根据 SKILL.md §0.0.2、§1.2 与 §1.3：必须经由 LingJingChart.init() 初始化图表。
 function checkBareEchartsInit(html) {
   const violations = [];
   const hasEchartsInit = /\becharts\s*\.\s*init\s*\(/.test(html);
@@ -707,4 +707,4 @@ console.log('resource_closure_ok: ' + (report.summary.resource_closure_ok ? GREE
 console.log('');
 
 // 退出码：0 = 全部通过，1 = 仅 WARN（可接受），2 = 有 ERROR（阻断）
-process.exit(exitCode);
+pr

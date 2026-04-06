@@ -63,4 +63,8 @@ coverage/
 
 # AI Tool Work Directory
 .codebuddy/
+
+# Generated reports inside examples/
+examples/**/audit-report.json
+
 *.zip

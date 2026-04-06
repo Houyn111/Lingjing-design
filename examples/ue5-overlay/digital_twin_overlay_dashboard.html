@@ -13,14 +13,20 @@
 <body>
   <!--
     数字孪生 + 运控面板混合模板
-    - 左侧：UE5 Overlay 三维视口 + 世界锚点 + HUD
-    - 右侧：B 端数据面板，复用 flight-metric-card / alert-center-panel 等组件
+    scene = ue5_overlay / page_type = digital_twin_dashboard / use_scope = limited
+
+    ⚠ 仅在 PRD 明确为「数字孪生驾驶舱 + 运控面板」混合场景时，由人工确认使用：
+    - 左侧：UE5 Overlay 三维视口 + 世界锚点 + HUD（数字孪生视角）
+    - 右侧：B 端数据面板，复用 flight-metric-card / alert-center-panel 等组件（运控视角）
+    - 不应用于普通 ue5_overlay 模式 1/2/3，也不应用于纯 b_system dashboard 场景
+
+    对 AI 而言，本模板更适合作为「混合 cockpit 布局草图」与组件组合参考，而不是通用 overlay/b_system 主壳。
   -->
   <main class="ue5-overlay-root">
     <!-- 背景与三维视口占位，可替换为实际 UE5 画面或静态预览图 -->
     <div class="ue5-overlay-background"></div>
     <div class="ue5-overlay-viewport">
-      <img class="ue5-overlay-scene-image" src="../../ue5-bg-scene.png" alt="数字孪生三维场景背景" />
+      <img class="ue5-overlay-scene-image" src="../../assets/ue5-bg-scene.png" alt="数字孪生三维场景背景" />
     </div>
     <div class="ue5-overlay-grid"></div>
     <div class="ue5-overlay-center-guard"></div>
@@ -48,8 +54,8 @@
       </div>
     </header>
 
-    <!-- 安全区：中间列作为三维 Overlay 主区，右侧列作为 B 端面板区 -->
-    <section class="ue5-overlay-safe-area">
+    <!-- 安全区：中间列作为三维 Overlay 主区，右侧列作为 B 端面板区（digital_twin cockpit 专用，limited） -->
+    <section class="ue5-overlay-safe-area" aria-label="数字孪生 + 运控 cockpit 安全区（limited，不作为通用 overlay 壳）">
       <!-- 顶部 HUD：覆盖整个宽度，用于总览说明与关键指标摘要 -->
       <div class="topbar-hud topbar-hud--with-sidepanel ue5-overlay-panel ue5-overlay-layer ue5-overlay-layer--hud">
         <div class="topbar-hud__headline">
@@ -311,7 +317,7 @@
             <i data-lucide="compass"></i>
           </button>
         </div>
-        <span class="ue5-overlay-dock-status">数字孪生 · Web Overlay + 运控面板混合模板</span>
+        <span class="ue5-overlay-dock-status">数字孪生 · Web Overlay + 运控面板混合模板（limited cockpit 示例，不作为通用 overlay 壳）</span>
       </div>
     </section>
   </main>

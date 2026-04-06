@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>灵境智能排产助手 — AI + 问题监控</title>
   <!--
-    B 端 AI 工作台示例
+    B 端 AI 工作台示例（scene = ai_assistant / page_type = assistant_workspace）
     布局：ai-workspace 双栏（左侧 AI 对话 / 右侧排产问题监控）
+
+    ⚠ use_scope = limited：
+    - 仅在 PRD 明确需要「AI 对话 + 问题工作台」的 assistant_workspace 场景下可作为主壳
+    - 不用于普通 b_system dashboard / list / planning 页，也不用于轻量 FAQ/聊天助手
+
     CSS：lingjing-core-b-system.css（含 ai-assistant 组件）
     canonical 类参考：§3.1.canonical B 端 + AI 助手组件
 
-    交互逻辑：
+    交互逻辑（demo-only）：
     · 右侧点击问题行的 [问AI] → 将问题描述填入左侧输入框并自动发送
     · AI 回复包含 tool-call-card（模拟工具调用）+ 解决方案步骤
+    · JS 仅模拟 AI 行为，不代表所有助手必须实现的完整链路
   -->
   <link rel="stylesheet" href="../../components/dist/lingjing-core-b-system.css">
   <!-- 项目级 CSS 扩展（§3.0.c）：自定义组件用 pj-b-ai-* 前缀，token 驱动 -->
@@ -94,7 +100,12 @@
 
     <div class="b-content" style="padding:0;overflow:hidden;min-height:0;">
 
-        <!-- AI 工作台双栏布局 -->
+        <!--
+          AI 工作台双栏布局（assistant_workspace 限定壳）
+          - 左栏：AI 对话流（assistant 主交互区，必需模块）
+          - 右栏：排产问题监控 / KPI / 表格（workspace 侧监控区，可按 PRD 选择模块组合）
+          - 若只需要轻量问答型助手，请不要直接复用整个 workspace 壳
+        -->
         <div class="ai-workspace">
 
           <!-- ══════════════════════════════════════════
@@ -624,6 +635,13 @@
 <!-- ECharts + Lucide -->
 <script src="../../scripts/echarts.min.js"></script>
 <script>
+/* =======================================================================
+   [DEMO NOTICE] 本脚本仅用于模拟「AI + 问题工作台」交互链路：
+   - 包含硬编码问题/回复/工具调用卡片，用于展示 assistant_workspace 典型形态
+   - 生成新页面时，AI 应优先参考结构骨架与模块划分，而不是照抄具体文案/流程
+   - 轻量型助手场景可以只借用左侧对话区壳，不必引入全部监控/图表/表格逻辑
+   ======================================================================= */
+
 /* ================================================================
    侧边栏折叠
    ================================================================ */

@@ -15,11 +15,11 @@
 ```
 examples/
 ├── b-system/              # B 端管理系统 / 作业后台
-│   ├── b-system-complete.html       ★ canonical — B 端完整参考页
-│   ├── b-system-charts.html         ★ canonical — B 端图表（折/柱/环/表）
-│   ├── b-system-showcase.html         demo — 组件展示工具
-│   ├── b-system-sidebar.html          demo — 侧边栏组件展示
-│   └── aircraft-manufacturing-*.html  draft — 待审计通过
+│   ├── b-system-complete.html            ★ canonical — B 端完整参考页
+│   ├── b-system-charts.html              ★ canonical — B 端图表（折/柱/环/表）
+│   ├── b-system-showcase.html            demo — 组件展示工具
+│   ├── b-system-sidebar.html             demo — 侧边栏组件展示
+│   └── aircraft-manufacturing-*.html     draft / 待观察 — 行业草稿，不进入当前主链
 │
 ├── ue5-overlay/           # UE5 Web Overlay / 数字孪生叠加层
 │   ├── ue5_overlay_quality_tracking.html  ★ canonical — 质量追踪看板（Mode 2）
@@ -29,18 +29,22 @@ examples/
 │   └── ue5_overlay_dashboard.html         ★ canonical — HUD + 告警中心总览（Mode 3）
 │
 ├── website/               # 营销 / 企业门户网站
-│   ├── website-showcase.html   demo — 组件展示工具
-│   └── website-complete.html   ★ canonical — 官网首页 / 营销落地页起步模板
+│   ├── website-showcase.html             demo — 组件展示工具
+│   ├── website-feature-solution.html     candidate — 功能 / 方案介绍页起步模板
+│   └── website-complete.html             ★ canonical — 官网首页 / 营销落地页起步模板
 │
 ├── presentation/          # 专业演示 / 汇报幻灯片
-│   └── presentation-*.html     draft — 待审计通过（共 5 个）
+│   └── presentation-*.html               draft — 待审计通过（共 5 个）
+│
+├── design-system/         # 设计系统展示页（非业务模板）
+│   └── design-system-overview.html       reference/demo — 设计系统概览，不进入任务主链
 │
 ├── shared/                # 跨场景通用工具
-│   └── core-icon-library.html  demo — 图标库查阅工具
+│   └── core-icon-library.html            demo/tool — 图标库查阅工具
 │
 └── styles/                # demo 专用样式（仅 demo-showcase.css；禁止引入业务交付页）
     └── demo-showcase.css  # 注：业务/draft/canonical 模板的项目级 CSS 应与 HTML 同目录
-                           #     (如 b-system/pj-b-system-ai.css)，禁止放在本目录
+                            #     (如 b-system/pj-b-system-ai.css)，禁止放在本目录
 ```
 
 ## 分级规则
@@ -73,6 +77,21 @@ examples/
 - **co-located 原则**：模板需要项目级 CSS 时，必须与 HTML 放在同一目录，不得放入 `examples/styles/`
 - **命名**：`pj-{scene}-{purpose}.css`，如 `pj-b-system-ai.css`、`pj-ue5-sidepanel-dock.css`
 - **内容**：B 类（页面独有布局）用 `pj-*` 类名；A 类（candidate 组件样式）用裸类名（registry 已登记）
+
+## 边缘资产与生成产物归属
+
+- `b-system/aircraft-manufacturing-*.html`
+  - **归属**：`draft / 待观察资产`
+  - **说明**：保留追溯价值，但当前不视为主链模板，不进入默认路由判断。
+- `design-system/design-system-overview.html`
+  - **归属**：`reference / demo`
+  - **说明**：用于设计系统展示，不作为业务页面模板。
+- `shared/core-icon-library.html`、各场景 `*showcase*.html`
+  - **归属**：`demo / tool`
+  - **说明**：仅供人工查阅与本地预览，禁止作为业务交付模板。
+- `examples/**/audit-report.json`
+  - **归属**：`generated output`
+  - **说明**：已归档到 `docs/validation/generated-reports/`；未来运行 `skill-audit.js` 产生的同名文件默认不作为正式仓库资产。
 
 ## ★ 默认路由 canonical / 受限模板索引
 

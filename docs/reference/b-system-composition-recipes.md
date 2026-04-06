@@ -2,7 +2,7 @@
 
 > **适用场景**：`b_system`（B端管理系统/作业系统）
 > **样式入口**：`lingjing-core-b-system.css`
-> **canonical 参考文件**：`examples/canonical/b-system-complete.html`
+> **canonical 参考文件**：`examples/b-system/b-system-complete.html`
 > **真值来源**：`data/class_registry.json`（所有类名均为 `type: canonical`，可直接落地）
 
 ---
@@ -64,7 +64,7 @@
 
 适用于：所有 B 端页面的左侧固定导航。**框架层，必须强一致。**
 
-> ⚠️ **强制要求**：B 端页面侧边栏**必须**实现展开/收起功能，不允许生成无法折叠的固定侧边栏。详见 `SKILL.md §1.1.b.sidebar`。
+> ⚠️ **强制要求**：B 端页面侧边栏**必须**实现展开/收起功能，不允许生成无法折叠的固定侧边栏。详见 `SKILL.md §1.3 b_system 深读入口`。
 
 ```html
 <div class="b-layout-sidebar">

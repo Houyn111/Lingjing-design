@@ -54,15 +54,15 @@
      - `shell_consistency.b_system` / `shell_consistency.ue5_overlay`
      - `scene_coverage.b_system` / `scene_coverage.ue5_overlay`
 4. 针对目标场景的 Playbook
-   - 若场景为 `b_system`：`docs/b-system-layout-playbook.md`
-   - 若场景为 `ue5_overlay`：`docs/ue5-overlay-layout-playbook.md`
+   - 若场景为 `b_system`：`docs/operations/b-system-layout-playbook.md`
+   - 若场景为 `ue5_overlay`：`docs/operations/ue5-overlay-layout-playbook.md`
 5. 中间层与类名真值源
    - `data/task_router.json`
    - `data/template_router.json`
    - `data/class_registry.json`
 6. Phase 1 专项映射文档（如已存在）
-   - `docs/system-template-map.md`
-   - `docs/ue5-template-map.md`
+   - `docs/reference/system-template-map.md`
+   - `docs/reference/ue5-template-map.md`
 
 ---
 

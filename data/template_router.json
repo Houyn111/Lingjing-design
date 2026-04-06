@@ -83,7 +83,16 @@
       "scene": "website",
       "grade": "canonical",
       "use_scope": "default",
-      "page_types": ["landing", "feature", "pricing"],
+      "page_types": ["landing", "pricing"],
+      "preferred_level": "level_1"
+    },
+
+    {
+      "path": "examples/website/website-feature-solution.html",
+      "scene": "website",
+      "grade": "candidate",
+      "use_scope": "default",
+      "page_types": ["feature"],
       "preferred_level": "level_1"
     },
 
@@ -160,7 +169,7 @@
     {
       "path": "examples/b-system/b-system-ai-assistant.html",
       "scene": "ai_assistant",
-      "grade": "canonical",
+      "grade": "limited",
       "use_scope": "limited",
       "page_types": ["assistant_workspace"],
       "preferred_level": "level_2"

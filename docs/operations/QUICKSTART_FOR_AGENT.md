@@ -25,30 +25,41 @@
 
 ## 2. 必读文件与推荐顺序
 
-在输出任何 HTML / 代码前，按下列顺序读取：
+在输出任何 HTML / 代码前，先完成**基础必读**，再按场景继续深读：
+
+### 2.1 基础必读（所有任务都要先读）
 
 1. **`SKILL.md`**
-   - 重点：`§0.0 核心执行规约`、`0.0.2 行为黑名单`。
+   - 重点：`§0.0 核心执行规约`、`§0.1 按任务阅读顺序`、`§1.1 场景最小命中矩阵`、`§3.0 三级策略`、`§5.0 质量检查清单`。
 2. **`TRUTH_SOURCES.md`**
-   - 重点：哪些文件是版本、规则、模板、类名的真值源；Phase 1 只深做 `b_system` + `ue5_overlay`。
+   - 重点：哪些文件是版本、规则、模板、类名的真值源；哪些只是解释层。
 3. **`scene_coverage_matrix.yml`**
    - 重点：
      - `decision_matrix`（Level 1/2/3 机器规则）
-     - `shell_consistency.b_system` / `shell_consistency.ue5_overlay`
-     - `scene_coverage.b_system` / `scene_coverage.ue5_overlay`
-4. **场景专用 Playbook**
-   - `docs/b-system-layout-playbook.md`
-   - `docs/ue5-overlay-layout-playbook.md`
-5. **中间层索引**
-   - `data/task_router.json`
-   - `data/template_router.json`
-6. **类名真值源**
-   - `data/class_registry.json`
-7. **Phase 1 专项映射文档**（如已存在）
-   - `docs/system-template-map.md`
-   - `docs/ue5-template-map.md`
+     - `shell_consistency.*`
+     - `scene_coverage.*`
 
-> 若时间有限：至少完成 1~3 步，再开始任何代码输出。未读取 `scene_coverage_matrix.yml` 就写 HTML = 违反 `SKILL.md §0.0`，必须视为错误路径。
+### 2.2 按场景继续深读（不要默认全量通读）
+
+- **`b_system`**：
+  - `docs/operations/b-system-layout-playbook.md`
+  - `docs/reference/system-template-map.md`
+  - 涉及侧边栏 / 主题 / 图表 / 表格时再读 `docs/reference/b-system-composition-recipes.md`
+- **`ue5_overlay`**：
+  - `docs/operations/ue5-overlay-layout-playbook.md`
+  - `docs/reference/ue5-template-map.md`
+  - 再按 `layout_mode` 读取对应 `examples/ue5-overlay/*.html`
+- **`website` / `presentation` / `ai_assistant`**：
+  - 先读 `data/task_router.json` / `data/template_router.json` 与对应模板
+  - 只有在验证 / 回归 / 边界不清时，再读 `docs/validation/` 或 `docs/operations/EXTENSION_GUARD.md`
+
+### 2.3 真值与索引补读
+
+- `data/class_registry.json`
+- `data/task_router.json`
+- `data/template_router.json`
+
+> 若时间有限：至少完成基础必读 1~3 步，再开始任何代码输出。未读取 `scene_coverage_matrix.yml` 就写 HTML = 违反 `SKILL.md §0.0`。
 
 ---
 
@@ -143,7 +154,7 @@ class_check = <已在 data/class_registry.json 中校验所有计划输出的类
   - 可以使用它们已有的模板与路由作兼容输出；
   - 但当前所有“中间层建设”与“模板映射”优先服务 `b_system` 与 `ue5_overlay`。
 - 当你需要更细致的映射关系时：
-  - 系统场景 → 参考 `docs/system-template-map.md`
-  - UE5 场景 → 参考 `docs/ue5-template-map.md`
+  - 系统场景 → 参考 `docs/reference/system-template-map.md`
+  - UE5 场景 → 参考 `docs/reference/ue5-template-map.md`
 
 只要你按上面的顺序读文件、声明 PRE-GEN 信息、遵守黑名单，并在每次生成后跑审计并写明摘要，就已经在 Phase 1 上走在了“正确主线”上。

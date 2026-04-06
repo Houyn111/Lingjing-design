@@ -192,7 +192,7 @@
 - **type_description**：
   - 左侧为配置项分类导航，右侧为表单与配置项；常用于系统设置/个人偏好等。
 - **primary_example**：
-  - `docs/b-system-layout-playbook.md` 中的“布局模式 5 — 配置页（Settings Page）”。
+  - `docs/operations/b-system-layout-playbook.md` 中的“布局模式 5 — 配置页（Settings Page）”。
 - **fallback_examples**：
   - 当前无 canonical 具体 HTML 文件，可参考 `b-system-complete` 中的表单卡片结构进行组合。
 - **recommended_level**：

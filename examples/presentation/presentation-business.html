@@ -6,6 +6,23 @@
     <title>商务报告模板 - 灵境品牌</title>
     <link rel="stylesheet" href="../../components/dist/lingjing-core-presentation.css">
     <script src="../../scripts/lucide-umd-500.js"></script>
+    <!--
+      presentation · business_report deck 模板
+      scene = presentation / page_type = business_report / grade = candidate / use_scope = default
+
+      适用场景（Yes）：
+      - 阶段性经营汇报 / 季度业务回顾（QBR）
+      - 管理层评审会、董事会报告等章节化讲述场景
+      - 以「封面 + 目录 + 指标回顾 + 分析 + 趋势 + 计划」为主线的业务报告 deck
+
+      不适用场景（No）：
+      - 日常运营 dashboard / drill-down 明细查询
+      - 日常登录型工作台 / b_system 列表或详情页
+      - 长期在线 website 专题页或营销落地页
+
+      对 AI 来说，本模板应被视为「business review / QBR deck 壳」，
+      而不是通用 dashboard、report builder 或 website 页面。
+    -->
 </head>
 <body>
     <div class="presentation-container">
@@ -35,6 +52,7 @@
             </div>
         </div>
 
+        <!-- 目录页：汇报章节总览，帮助受众建立整体结构预期 -->
         <div class="presentation-slide slide-toc" data-slide="2">
             <div class="slide-content">
                 <h2 class="slide-title">报告目录</h2>
@@ -66,6 +84,7 @@
             </div>
         </div>
 
+        <!-- 章节 01：关键指标回顾（KPI 回顾页，用于快速对齐业务成绩概览） -->
         <div class="presentation-slide" data-slide="3">
             <div class="slide-content">
                 <div class="slide-header">
@@ -109,7 +128,8 @@
                 </div>
                 <div class="presentation-glass-card width-full">
                     <div class="presentation-highlight-box">
-                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--theme-text-primary); margin-bottom: var(--spacing-lg);">核心发现</h3>
+                        <!-- 提示：下面的要点仅为示例业务内容，实际项目请替换为本企业/本行业的关键发现 -->
+                        <h3>核心发现</h3>
                         <div class="slide-body">
                             <ul>
                                 <li>本季度收入增长显著，同比增长23.5%，主要得益于新产品线的成功推出</li>
@@ -134,6 +154,7 @@
             </div>
         </div>
 
+        <!-- 章节 03：市场竞争分析（对比我们与主要竞品，在关键维度上的差异） -->
         <div class="presentation-slide" data-slide="5">
             <div class="slide-content">
                 <div class="slide-header">
@@ -221,6 +242,7 @@
             </div>
         </div>
 
+        <!-- 章节 05：下一步计划（行动方向与关键目标，支撑决策与后续追踪） -->
         <div class="presentation-slide" data-slide="7">
             <div class="slide-content">
                 <div class="slide-header">
@@ -268,6 +290,7 @@
             </div>
         </div>
 
+        <!-- 收尾页：感谢 / Contact / 可选 Q&A 引导，不承载新的业务内容 -->
         <div class="presentation-slide slide-closing" data-slide="8">
             <div class="slide-content">
                 <div class="presentation-glass-card presentation-glass-card-medium">

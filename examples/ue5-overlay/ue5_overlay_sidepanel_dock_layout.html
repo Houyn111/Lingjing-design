@@ -6,8 +6,14 @@
   <title>UE5 Overlay — 双侧面板 + 底部时间轴 骨架模板</title>
   <!--
     布局模式 5：双侧面板 + 底部时间轴（数字孪生监控全布局）
+    scene = ue5_overlay / page_type = overlay_full_layout / use_scope = limited
     参考文档：docs/ue5-overlay-layout-playbook.md § 布局模式 5
     样式入口：lingjing-core-ue5-overlay.css
+
+    ⚠ 本模板是「数字孪生驾驶舱 cockpit」布局草图：
+    - 仅在 PRD 明确为数字孪生驾驶舱 / Mode 5 时，由人工确认后使用
+    - 不应作为通用 overlay / 简单告警视图 / 单 HUD 场景的默认壳
+    - AI 使用时应更多视为 layout 参考，而不是所有 overlay 的终极模板
 
     ────────────────────────────────────────────────────────
     库的 .ue5-overlay-safe-area 是 position:absolute; inset:0 的 CSS Grid：
@@ -33,7 +39,7 @@
   <!-- 背景与视口 -->
   <div class="ue5-overlay-background"></div>
   <div class="ue5-overlay-viewport">
-    <img class="ue5-overlay-scene-image" src="../../ue5-bg-scene.png" alt="三维场景"
+    <img class="ue5-overlay-scene-image" src="../../assets/ue5-bg-scene.png" alt="三维场景"
          style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
   </div>
   <div class="ue5-overlay-grid"></div>
@@ -62,7 +68,7 @@
   </header>
 
   <!-- ② 安全区（库的 CSS Grid，已被 <style> 覆写为 2 行） -->
-  <section class="ue5-overlay-safe-area" aria-label="监控主界面">
+  <section class="ue5-overlay-safe-area" aria-label="数字孪生 Mode 5 驾驶舱主界面（limited，仅 cockpit 场景）">
 
     <!-- World Marker（绝对定位，叠加在三维场景上） -->
     <div class="world-marker world-marker--warning ue5-overlay-layer ue5-overlay-layer--marker"
@@ -317,7 +323,11 @@
       </div>
     </aside>
 
-    <!-- 底部 Dock：纯时间轴，贴底全宽 -->
+    <!--
+      底部 Dock：纯时间轴（Mode 5 cockpit 专属模块）
+      - 用于表达长周期生产里程碑时间轴
+      - 普通 overlay 场景一般不需要引入完整 Dock，仅在 cockpit/数字孪生场景按 PRD 选择是否保留
+    -->
     <div class="ue5-overlay-bottom-dock ue5-overlay-panel" aria-label="生产里程碑时间轴">
 
       <!--
@@ -353,6 +363,13 @@
 <script src="../../scripts/echarts.min.js"></script>
 <script src="../../scripts/echarts-theme-lingjing.js"></script>
 <script>
+/* =======================================================================
+   [DEMO NOTICE] 本文件中的时间轴与里程碑数据仅作为 Mode 5 cockpit 示例：
+   - TL_RANGE / TL_EVENTS 为示例项目数据，不是规范要求的字段或事件列表
+   - AI 参考时应关注「单容器 + 绝对定位节点 + 百分比 left 布局」这一结构模式
+   - 普通 overlay/dashboard 场景不应照搬完整时间轴实现
+   ======================================================================= */
+
 /* ================================================================
    时间轴数据配置（修改此处即可定制）
    ================================================================ */

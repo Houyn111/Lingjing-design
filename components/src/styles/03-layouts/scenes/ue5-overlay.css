@@ -348,7 +348,7 @@
 .ue5-overlay-system-bar__brand-mark {
   width: 32px;
   height: 32px;
-  background-image: url('../../logo_3d.png');
+  background-image: url('../../../../../assets/logo_3d.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;

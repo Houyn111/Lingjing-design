@@ -7,9 +7,9 @@
 
 ---
 
-## 真值源：data/class_registry.json
+## 真值源：`data/class_registry.json`
 
-所有类名的**权威来源**已迁移至 [`data/class_registry.json`](data/class_registry.json)，由 `scripts/build-registry.js` 从 dist CSS 自动提取生成。
+所有类名的**权威来源**已迁移至 [`data/class_registry.json`](../../data/class_registry.json)，由 `scripts/build-registry.js` 从 dist CSS 自动提取生成。
 
 ### 查询方式
 
@@ -57,8 +57,8 @@ node scripts/build-registry.js
 | 导航 | `b-breadcrumb`、`b-header-left`、`b-header-right` |
 | 抽屉/模态 | `drawer`、`drawer-header`、`drawer-body`、`modal`、`modal-header` |
 
-> 完整食谱见 [`docs/b-system-composition-recipes.md`](docs/b-system-composition-recipes.md)
-> 布局决策见 [`docs/b-system-layout-playbook.md`](docs/b-system-layout-playbook.md)
+> 完整食谱见 [`b-system-composition-recipes.md`](./b-system-composition-recipes.md)
+> 布局决策见 [`../operations/b-system-layout-playbook.md`](../operations/b-system-layout-playbook.md)
 
 ---
 
@@ -76,7 +76,7 @@ node scripts/build-registry.js
 | 世界标注 | `world-marker`、`world-marker--critical/warning/success/info` |
 | 图层切换 | `layer-switcher`、`layer-item`、`layer-item--active` |
 
-> 布局决策见 [`docs/ue5-overlay-layout-playbook.md`](docs/ue5-overlay-layout-playbook.md)
+> 布局决策见 [`../operations/ue5-overlay-layout-playbook.md`](../operations/ue5-overlay-layout-playbook.md)
 
 ---
 

@@ -124,10 +124,10 @@
     }
   },
   "docs": {
-    "recipes": "docs/b-system-composition-recipes.md",
-    "b_system_playbook": "docs/b-system-layout-playbook.md",
-    "ue5_overlay_playbook": "docs/ue5-overlay-layout-playbook.md",
-    "css_token_reference": "docs/css-token-reference.md"
+    "recipes": "docs/reference/b-system-composition-recipes.md",
+    "b_system_playbook": "docs/operations/b-system-layout-playbook.md",
+    "ue5_overlay_playbook": "docs/operations/ue5-overlay-layout-playbook.md",
+    "css_token_reference": "docs/reference/css-token-reference.md"
   },
   "examples": {
     "structure": "按四大场景分目录：b-system/ ue5-overlay/ website/ presentation/ shared/ anti-pattern/",
@@ -151,6 +151,7 @@
         "examples/b-system/b-system-saas.html"
       ],
       "website": [
+        "examples/website/website-feature-solution.html"
       ],
       "ue5_overlay": [
         "examples/ue5-overlay/ue5_overlay_sidepanel_dock_layout.html",

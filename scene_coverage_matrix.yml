@@ -313,14 +313,23 @@ scene_coverage:
       - path: "examples/website/website-complete.html"
         grade: "canonical"
         use_scope: "default"
-        page_types: ["landing", "feature", "pricing"]
+        page_types: ["landing", "pricing"]
         preferred_level: "level_1"
         suited_for:
           - "官网首页"
-          - "产品特性介绍页"
           - "方案/产品组合定价页"
         risk_notes_zh:
-          - "已通过第一轮审计，可作为官网首页 / 营销落地页 / 功能介绍 / 定价页的起步模板；实际项目中仍需根据品牌与业务调整文案，避免直接照搬航空场景措辞。"
+          - "已通过审计，可作为官网首页 / 含简单定价区块的落地页起步模板；实际项目中仍需根据品牌与业务调整文案，避免直接照搬航空场景措辞。"
+      - path: "examples/website/website-feature-solution.html"
+        grade: "candidate"
+        use_scope: "default"
+        page_types: ["feature"]
+        preferred_level: "level_1"
+        suited_for:
+          - "能力/方案介绍页"
+          - "单主题产品特性页"
+        risk_notes_zh:
+          - "用于承载单一解决方案或产品能力的介绍内容，首屏不再强调整站首页定位；项目落地前需通过 skill-audit 并按品牌文案调整。"
       - path: "examples/website/website-showcase.html"
         grade: "demo"
         use_scope: "forbidden"

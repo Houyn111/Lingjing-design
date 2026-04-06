@@ -1,7 +1,7 @@
 ## 🛑 EXTENSION_GUARD — Phase 1 扩展与升级护栏（b_system + ue5_overlay）
 
 > **目的**：约束 Claude Code / AI 在 `b_system` 与 `ue5_overlay` 场景下的扩展行为，明确哪些情况必须询问人类、复审 Level，哪些扩展是直接禁止的。
-> **范围**：仅适用于当前 Phase 1 的 `b_system` 与 `ue5_overlay` 场景。
+> **范围**：主要适用于当前 Phase 1 的 `b_system` 与 `ue5_overlay` 场景，部分条款（如 scene 边界与 limited 模板使用）扩展适用于 `website` 与 `ai_assistant` 场景。
 
 ---
 
@@ -65,16 +65,82 @@
 - 准备使用以下模板时：
   - `examples/ue5-overlay/ue5_overlay_sidepanel_dock_layout.html`（Mode 5，`use_scope: limited`）
   - `examples/ue5-overlay/digital_twin_overlay_dashboard.html`（数字孪生驾驶舱，`use_scope: limited`）
-  - `examples/b-system/b-system-ai-assistant.html` 等非当前主线场景的 limited 模板
+  - `examples/b-system/b-system-ai-assistant.html`（`scene = ai_assistant`，`page_type = assistant_workspace`，`grade = limited`）
 - 或准备使用在 `TRUTH_SOURCES.md` / `skill_version.json` 中被说明为仅用于 UE5 引擎集成 / 性能测试或 world-marker 测试、不作为普通业务任务主模板且未进入 `task_router` 主链的模板（例如 `examples/ue5-overlay/ue5_overlay_engine_test.html`）。
+- 对于 `examples/b-system/b-system-ai-assistant.html`，必须额外满足：
+  - 仅在 `scene = ai_assistant` 的任务中使用，不得在 `scene = b_system` / `website` / `ue5_overlay` 中作为通用后台首页或工作台壳；
+  - 不得仅因为“布局好看”或“已有任务卡片/日志样式”而复用在审批、录入、列表管理等固定流程页面；
+  - 若需求本质是 `dashboard` / `workspace` / `list` / `detail`，且去掉助手模块后页面仍然完整成立，应优先回到 `b_system` 模板族；
+  - 在判定是否可以使用该模板前，至少补问：
+    - “本页面的主任务是通过对话让助手澄清、规划并执行多步任务，还是执行固定业务流程？”
+    - “是否需要完整的对话区 + 任务/计划板 + 工具调用日志 + 结果回顾四块结构？”
 
 ### 1.6 新增多个关键模块可能导致 Level 升级
 - 在现有模板基础上，计划新增 ≥ 2 个 “scene_coverage_matrix.yml.decision_matrix” 所定义的关键业务模块；
 - 新模块涉及新的信息架构层级（例如新增完整工作流区域、多视图联动区域等）。
 
+### 1.7 website 页型边界不清（landing / feature / pricing）
+- 难以判断需求更接近以下哪一种：
+  - 首页型场景（landing）：首屏以品牌叙事 + Hero + 1–2 个 CTA 为主，后续板块是典型“产品/方案 + 信誉背书”。
+  - 功能/方案介绍页（feature）：以能力模块、方案详解为主，不强调“这是整个官网首页”。
+  - 定价页（pricing）：以套餐/价格对比表为主，主要任务是选择方案并完成转化。
+- 推荐的澄清问题（website）：
+  - landing vs feature：
+    - “这一页是否是官网首页？访问者进入站点默认首先看到的是这页吗？”
+    - “首屏的主要任务是理解品牌/产品定位，还是详细对比功能模块？”
+  - feature vs pricing：
+    - “这一页的主要目的是讲清你能做什么，还是帮助用户直接选一个价格方案？”
+    - “是否需要清晰的价格卡片/套餐对比表？如果是，是否应单独拆出定价页？”
+- 若同时要求“首页 + 详细功能介绍 + 完整定价表 + 联系表单”全部塞在同一页，应视为信息架构过载，必须 stop&ask：
+  - 是否需要拆分为 landing + feature/pricing 组合；
+  - 是否有明确的首要转化目标（如预约演示/提交线索）。
+
+### 1.8 ai_assistant vs b_system 场景边界（基础规则）
+- 当需求中同时出现“助手/聊天”等字样与“审批 / 录入 / 编辑 / 工单 / 列表管理”等固定业务流程词汇时，必须 stop&ask，至少补问：
+  - “本页面的主任务是通过对话让助手澄清、规划并执行多步任务，还是执行固定的业务流程？”
+  - “如果移除助手/聊天模块，这个页面是否仍然完整成立？”
+- 若补问后确认：
+  - 去掉助手/聊天模块页面仍然成立，且用户主要通过按钮/表单/列表执行固定流程 → 应判为 `scene = b_system`，优先从 `b_system` 模板族（dashboard / workspace / list / detail）中选择；
+  - 页面以自然语言对话作为主入口，包含“澄清 → 规划 → 执行 → 复核”的完整链路，并需要清晰展示任务/计划板、工具调用日志与结果回顾 → 才可优先判为 `scene = ai_assistant`，并考虑使用 `b-system-ai-assistant.html` 这类 limited 模板（需同时满足 §1.5 与 §3.4 的约束）。
+- 当同一页面既包含 dashboard/workspace 视图，又包含助手模块时，必须 stop&ask：
+  - “用户在该页最常做的第一件事，是浏览/操作列表或仪表盘，还是与助手对话并让其 orchestrate 后续操作？”
+  - “若拆成‘后台页面 + 助手工作台两页’，业务方是否可以接受？”
+- 在没有明确说明“对话 orchestrate”为主的情况下，若页面仍具备完整 dashboard/workspace 价值，应优先判为 `scene = b_system`（助手作为组件/浮层），而非将整页切换为 `ai_assistant`。
+
+### 1.9 presentation vs website 场景边界（基础规则）
+- 当需求中同时出现：
+  - 演示类词汇（如“演示文稿 / 演讲 / 路演 / 发布会 / 分享会”等）；
+  - 站点类词汇（如“官网首页 / 落地页 / 专题页 / SEO / 长期在线 / 站点导航”等）；
+  时，必须 stop&ask，至少补问：
+  - “本次交付物的第一优先是会议/路演上的演讲 deck，还是用户长期访问的官网/专题页？”
+  - “是否需要章节化线性叙事与翻页控制，还是需要站点导航 / SEO / 自由浏览？”
+  - “是否接受将 deck 与官网专题页拆成两条任务，分别在 presentation 与 website 场景中治理？”
+- 推荐判定方向：
+  - 若回答偏向“用于会议/路演/评审，强调线性讲述 + 翻页控制” → 当前任务应优先判为 `scene = presentation`，对应产品/方案类 deck；官网/专题页需求另起 `scene = website` 任务；
+  - 若回答偏向“长期在线访问，强调站点导航 / SEO / 多入口浏览” → 当前任务应判为 `scene = website`（landing/feature），演讲 deck 需求另起 `scene = presentation` 任务。
+- 不应静默决策的原因：
+  - “产品发布 / 方案介绍”类需求极易被误解为“只做一页既当 deck 又当官网”的万能页；
+  - 若不 stop&ask，将难以在后续按 scene 治理模板与信息架构。
+
+### 1.10 presentation vs b_system 场景边界（基础规则）
+- 当需求中同时出现：
+  - 汇报类词汇（如“经营汇报 / 季度经营视图 / QBR / 向管理层展示 / 项目汇报 / 立项评审”等）；
+  - 操作类词汇（如“KPI 看板 / 日常登录 / drill-down / 实时查询 / 编辑 / 任务执行 / 工作台”等）；
+  时，必须 stop&ask，至少补问：
+  - “本次交付的核心是评审会/汇报会使用的一次性或阶段性 deck，还是团队日常操作的 dashboard / workspace？”
+  - “是否需要在页面中进行实时查询、明细 drill-down、编辑状态或处理任务？”
+- 推荐判定方向：
+  - 若回答偏向“一次性/阶段性汇报 + 预先组织好的结论讲述，不在该界面执行操作” → 当前任务应判为 `scene = presentation`，对应 business_report / planning_proposal 等 deck；如确有日常工作台需求，应另起 `scene = b_system` 任务承接 dashboard/workspace；
+  - 若回答偏向“日常登录使用 + 实时操作 / drill-down / 编辑 / 执行”为主 → 当前任务应判为 `scene = b_system`（dashboard / workspace），如另有会议 deck 需求，再派生 `scene = presentation` 任务。
+- 不应静默决策的原因：
+  - 若静默用一个页面兼任“汇报 deck + 工作台/看板”，会造成交互模式与信息架构混杂，难以在模板与审计层确保质量；
+  - 也会削弱 `b_system` 与 `presentation` 在真值源中的分工，使后续治理成本显著升高。
+
 ---
 
+
 ## 2. 何时必须复审 Level（review Level）
+
 
 > 以下情况不直接强制禁止，但必须重新评估当前 Level 是否合理，并在输出中说明理由。
 
@@ -134,10 +200,33 @@
 - 一律不得作为：
   - `task_router.json` 中的 primary_templates / fallback_templates；
   - PRE-GEN 中的 `template` 字段值。
+- 对于 `scene = presentation`，以下两个 anti_pattern 模板需额外注意：
+  - `examples/presentation/presentation-work-report.html`
+    - 典型误用语义信号包括：
+      - “希望所有周报/月报/工作汇报都统一用 `presentation-work-report.html` 壳”；
+      - “以后经营汇报、项目汇报默认使用这一套 work-report 模板”；
+      - “希望 AI 默认生成这种工作汇报结构”。
+    - 一旦检测到上述语义，应视为误用场景，必须 stop&ask，并明确提示：
+      - 该模板在真值源中为 `grade = anti_pattern`, `use_scope = forbidden`，不能作为当前或未来的通用 work_report 壳；
+      - 推荐回退路径：
+        - 汇报 deck → 选择 `presentation-business.html` 或 `presentation-planning.html` 等 candidate 模板，聚焦关键结论与节点；
+        - 日常任务/进展 → 回到 `scene = b_system` 的 dashboard / workspace 模板族管理，而不是长期堆在 deck 中。
+  - `examples/presentation/presentation-minimal.html`
+    - 典型误用语义信号包括：
+      - “希望所有产品发布会/QBR deck 统一使用极简 `presentation-minimal.html` 壳”；
+      - “复杂经营/产品 deck 也只要一页极简内容，不需要完整结构”；
+    - 一旦检测到上述语义，应视为误用场景，必须 stop&ask，并明确提示：
+      - 该模板在真值源中为 `grade = anti_pattern`, `use_scope = forbidden`，仅可作为视觉/动画参考，不得直接承接正式业务 deck；
+      - 推荐回退路径：
+        - 产品发布/方案介绍 deck → 使用 `presentation-product.html`；
+        - 经营/QBR 汇报 deck → 使用 `presentation-business.html`；
+        - 项目规划提案 deck → 使用 `presentation-planning.html`；
+      - 如有强烈极简视觉诉求，应在上述 candidate 模板基础上通过样式与模块编排实现，而不是退回 minimal 反例壳。
+
 
 ### 3.4 未经确认使用 limited 模板作为通用解法
 - 对以下模板：
-  - `ue5_overlay_sidepanel_dock_layout.html`、`digital_twin_overlay_dashboard.html` 等 `use_scope: limited` 的模板；
+  - `ue5_overlay_sidepanel_dock_layout.html`、`digital_twin_overlay_dashboard.html`、`b-system-ai-assistant.html` 等 `use_scope: limited` 的模板；
   - 在 `TRUTH_SOURCES.md` / `skill_version.json` 中被说明为仅用于 UE5 引擎集成 / 性能测试或 world-marker 测试、不进入 `task_router` 主链的模板（例如 `ue5_overlay_engine_test.html`）；
 - 不得：
   - 在普通场景中直接使用作为主链模板；

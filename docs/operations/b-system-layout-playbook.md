@@ -2,7 +2,7 @@
 
 > **适用场景**：`b_system`（B端管理系统/作业系统）
 > **样式入口**：`lingjing-core-b-system.css`
-> **依赖食谱**：`docs/b-system-composition-recipes.md`
+> **依赖食谱**：`docs/reference/b-system-composition-recipes.md`
 
 ---
 

@@ -308,7 +308,7 @@
 ```html
 <!-- 系统顶部导航栏（默认必须保留） -->
 <header class="ue5-overlay-system-bar">
-  <!-- brand-mark 显示 logo（background-image: logo_3d.png），禁止替换为 Lucide 图标 -->
+  <!-- brand-mark 显示 logo（background-image: assets/logo_3d.png），禁止替换为 Lucide 图标 -->
   <div class="ue5-overlay-system-bar__brand">
     <span class="ue5-overlay-system-bar__brand-mark" aria-hidden="true"></span>
     <div class="ue5-overlay-system-bar__brand-copy">

@@ -23,7 +23,7 @@
     - 模式 5：`examples/ue5-overlay/ue5_overlay_sidepanel_dock_layout.html`
     - 数字孪生混合：`examples/ue5-overlay/digital_twin_overlay_dashboard.html`
 - 参考 Playbook：
-  - `docs/ue5-overlay-layout-playbook.md`
+  - `docs/operations/ue5-overlay-layout-playbook.md`
 
 > ⚠ **黑名单提醒**：
 > - `examples/ue5-overlay/ue5_overlay_mock_bridge.html`  
@@ -174,7 +174,7 @@
   - 在既有 Mode 1/2/3 布局上，叠加全局紧急告警（P1/P0）；
   - 不作为单独母模板，而是某种“叠加模式”。
 - **primary_example**：
-  - 无独立 HTML 文件；参考 `docs/ue5-overlay-layout-playbook.md` 中的 Mode 4 骨架代码。
+  - 无独立 HTML 文件；参考 `docs/operations/ue5-overlay-layout-playbook.md` 中的 Mode 4 骨架代码。
 - **fallback_examples**：
   - 在 Mode 1/2/3 页面基础上，叠加 `ue5-critical-banner` 与相关内容。
 - **recommended_level**：
@@ -251,7 +251,7 @@
 - 当你在 `data/task_router.json` 中新增/调整与 `ue5_overlay` 相关的任务时，应：
   1. 先在本文件中确定对应 `mode_id` 与 `primary_example`；
   2. 再将映射关系同步进 `scene_coverage_matrix.yml.scene_coverage.ue5_overlay` 与 `skill_version.json`；
-  3. 最后更新 `task_router` / `template_router`，并适配 `docs/ue5-overlay-layout-playbook.md`。
+  3. 最后更新 `task_router` / `template_router`，并适配 `docs/operations/ue5-overlay-layout-playbook.md`。
 - 在为 UE5 场景生成页面后：
   - 必须运行：`scripts/skill-audit.js <file> --scene ue5_overlay`；
   - 若出现 `frame_shell_missing` / `unknown_classes` / `demo_modifier_leak` / `broken_resource_refs` 等 ERROR，说明你偏离了本映射或真值源。

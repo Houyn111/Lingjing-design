@@ -17,8 +17,8 @@
 - **执行协议真值源（优先级）**
   - 1️⃣ `SKILL.md §0.0 核心执行规约` — 所有场景通用的执行协议与行为黑名单
   - 2️⃣ `scene_coverage_matrix.yml` — 各场景的机器判定矩阵（Level、shell、一致性约束）
-  - 3️⃣ `docs/b-system-layout-playbook.md` — b_system 场景布局决策卡
-  - 4️⃣ `docs/ue5-overlay-layout-playbook.md` — ue5_overlay 场景布局决策卡
+  - 3️⃣ `docs/operations/b-system-layout-playbook.md` — b_system 场景布局决策卡
+  - 4️⃣ `docs/operations/ue5-overlay-layout-playbook.md` — ue5_overlay 场景布局决策卡
 
 > **规则**：若 `SKILL.md` 与其他文档描述冲突，以 `SKILL.md` + `scene_coverage_matrix.yml` 为准；playbook 属于对特定场景的“展开解释”，不得反向覆盖主协议。
 
@@ -50,7 +50,7 @@
       - 仅 `canonical` 与 `utility` 可直接出现在业务交付页
       - `alias` 必须在生成前归一化为其 `canonical` 字段值
       - `demo_only` 仅限 `examples/demo`，业务交付页禁止出现
-  - `CLASS_NAME_REFERENCE.md`
+  - `docs/reference/CLASS_NAME_REFERENCE.md`
     - 解释层：帮助人类理解类名分组与用法，不是机器权威来源
 
 - **结构与 shell 真值源**
@@ -88,13 +88,13 @@
 以下文件用于解释与导航，**不得单独作为机器真值源**：
 
 - `README.md` — 项目总览与快速开始
-- `docs/DOCS_STATUS_SUMMARY.md` — 文档导航与版本状态
-- `docs/ITERATION_GUIDE.md`、`docs/HIGH_RISK_FILES_AND_PHASE1_ORDER.md` — 整体迭代说明与高风险文件清单
-- `examples/README.md` — examples 分级规则与 canonical/candidate/demo/blacklist/limited/anti_pattern 说明
-- 其他历史分析与经验文档（COMPONENT_CATALOG / WORKFLOW_GUIDE / OPTIMIZATION_PLAN 等）
+- `docs/DOCS_STATUS_SUMMARY.md`、`docs/REPO_STRUCTURE_GUIDE.md` — 文档导航与仓库结构入口
+- `docs/operations/ITERATION_GUIDE.md`、`docs/operations/HIGH_RISK_FILES_AND_PHASE1_ORDER.md` — 整体迭代说明与高风险文件清单
+- `examples/README.md` — examples 分级规则、边缘资产归属与生成产物说明
+- 其他历史分析与经验文档（`docs/archive/COMPONENT_CATALOG.md` / `docs/archive/WORKFLOW_GUIDE.md` / `docs/archive/OPTIMIZATION_PLAN.md` 等）
 
 > **使用建议**：
-> - AI 工具在执行 UI 生成时，**必须**优先读取：`SKILL.md` → `scene_coverage_matrix.yml` → （按需）`b-system-layout-playbook.md` / `ue5-overlay-layout-playbook.md` → `data/class_registry.json` → `data/task_router.json` / `data/template_router.json`。
+> - AI 工具在执行 UI 生成时，**必须**先读取：`SKILL.md` → `scene_coverage_matrix.yml`；随后按 `SKILL.md §0.1 按任务阅读顺序`，再继续深读对应场景的 playbook / template map / validation，而不是默认全量读取全部子文档。
 > - 人类维护者在修改规则或模板分级时，必须先更新真值源（`SKILL.md` / `scene_coverage_matrix.yml` / `skill_version.json`），再更新 README / 导航文档；不得只改解释层。
 
 ---
@@ -105,8 +105,8 @@
   - `b_system` — B 端管理系统 / 作业系统
   - `ue5_overlay` — UE5 Web Overlay / 数字孪生叠加层
 - **配套专项映射文档**：
-  - `docs/system-template-map.md` — 系统场景：类型 → 模板 → Level → Shell → 常见误用
-  - `docs/ue5-template-map.md` — UE5 场景：布局模式 → 模板 → Level → Shell/Layer → 常见误用
+  - `docs/reference/system-template-map.md` — 系统场景：类型 → 模板 → Level → Shell → 常见误用
+  - `docs/reference/ue5-template-map.md` — UE5 场景：布局模式 → 模板 → Level → Shell/Layer → 常见误用
 - **其他场景（当前阶段定位）**：
   - `website` / `presentation` / `ai_assistant`：在 v3.0.0 下保持兼容可用，但**不作为 Phase 1 深做主线**；router 与模板治理只做必要修正，不做扩写。
 
