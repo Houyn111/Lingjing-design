@@ -157,6 +157,8 @@ function checkTemplatePolicy(htmlFilePath, sceneId, templateIndex) {
 
 // ── 自动判断场景 ──────────────────────────────────────────────────────────
 function detectSceneFromDom(html) {
+  // ai_assistant 建立在 b_system 骨架上，必须在 b_system 之前检测
+  if (html.includes('message-bubble') || html.includes('tool-call-card') || html.includes('pj-b-ai-')) return 'ai_assistant';
   if (html.includes('b-layout-sidebar') || html.includes('b-sidebar')) return 'b_system';
   if (html.includes('ue5-overlay-root') || html.includes('topbar-hud')) return 'ue5_overlay';
   if (html.includes('website-nav') || html.includes('website-hero')) return 'website';
@@ -367,13 +369,26 @@ function checkTableOverflow(html) {
   return issues;
 }
 
-// ── CHECK 6: B 端框架层强一致性 ──────────────────────────────────────────
+// ── CHECK 6: 框架层强一致性 ──────────────────────────────────────────────
 function checkFrameShell(html, sceneId) {
-  if (sceneId !== 'b_system') return { required: false };
-  const required = ['b-layout-sidebar', 'b-sidebar', 'b-main', 'b-header'];
-  const missing = required.filter(cls => !html.includes(cls));
-  return { required: true, missing };
+  if (sceneId === 'b_system') {
+    const required = ['b-layout-sidebar', 'b-sidebar', 'b-main', 'b-header'];
+    const missing = required.filter(cls => !html.includes(cls));
+    return { required: true, missing };
+  }
+  if (sceneId === 'ai_assistant') {
+    const required = ['ai-workspace', 'assistant-sidebar', 'message-bubble'];
+    const missing = required.filter(cls => !html.includes(cls));
+    return { required: true, missing };
+  }
+  if (sceneId === 'ue5_overlay') {
+    const required = ['ue5-overlay-root', 'ue5-overlay-viewport', 'ue5-overlay-safe-area'];
+    const missing = required.filter(cls => !html.includes(cls));
+    return { required: true, missing };
+  }
+  return { required: false };
 }
+
 
 // ── CHECK 6.b: list → advanced_list 升级 Guard（左侧筛选面板）──────────────
 // Phase 1 约束：当页面属于 b_system 场景时，默认视为 list / dashboard 壳，
@@ -613,12 +628,19 @@ if (templatePolicyResult && Array.isArray(templatePolicyResult.issues) && templa
 
 const hasErrors = failItems.some(f => f.severity === 'ERROR');
 const pass = !hasErrors;
+const errorChecks = failItems.filter(f => f.severity === 'ERROR').map(f => f.check);
+const warningChecks = failItems.filter(f => f.severity === 'WARN').map(f => f.check);
+const errorCount = errorChecks.length;
+const warnCount = warningChecks.length;
+const exitCode = hasErrors ? 2 : (failItems.length > 0 ? 1 : 0);
+const auditCommand = 'node scripts/skill-audit.js "' + htmlPath + '" --scene ' + scene + (taskId ? ' --task ' + taskId : '');
 
 const report = {
   _meta: { auditor: 'skill-audit.js v1.1.0', skill_version: '3.0.0' },
   file: htmlPath,
   page_path: path.resolve(htmlPath),
   scene,
+  audit_command: auditCommand,
   timestamp: new Date().toISOString(),
   pass,
   summary: {
@@ -633,9 +655,14 @@ const report = {
     demo_modifier_leaks: c4.length,
     table_overflow_issues: c5.length,
     frame_shell_missing: (c6.required && c6.missing) ? c6.missing.length : 'N/A',
+    frame_shell_valid: c6.required ? c6.missing.length === 0 : 'N/A',
+    style_integrity_valid: c2.length === 0 && c3.length === 0,
     broken_resource_refs: c7.broken.length,
     resource_closure_ok: c7.broken.length === 0,
     bare_echarts_init: c8.length,
+    audit_exit_code: exitCode,
+    blocking_error_checks: errorChecks,
+    warning_checks: warningChecks,
     template_grade: templatePolicyResult && templatePolicyResult.policy ? templatePolicyResult.policy.grade : 'unknown',
     template_categories: templatePolicyResult && templatePolicyResult.policy ? templatePolicyResult.policy.categories : [],
     template_scene_from_registry: templatePolicyResult && templatePolicyResult.policy ? templatePolicyResult.policy.scene : null,
@@ -674,7 +701,6 @@ if (failItems.length === 0) {
       item.detail.slice(0, 5).forEach(d => {
         const line = typeof d === 'object' ? JSON.stringify(d) : String(d);
         console.log('  ' + line.substring(0, 100));
-        // Show fix hint for known common mistakes
         if (item.check === 'unknown_classes' && FIX_HINTS[d]) {
           console.log('  ' + YELLOW + FIX_HINTS[d] + RESET);
         }
@@ -690,11 +716,6 @@ if (failItems.length === 0) {
   }
 }
 
-// ── Summary 行（供 IDE/CI 快速感知结果）────────────────────────────────────
-const errorCount = failItems.filter(f => f.severity === 'ERROR').length;
-const warnCount  = failItems.filter(f => f.severity === 'WARN').length;
-const exitCode   = hasErrors ? 2 : (failItems.length > 0 ? 1 : 0);
-
 console.log('');
 const summaryColor = exitCode === 2 ? RED : exitCode === 1 ? YELLOW : GREEN;
 console.log(summaryColor + BOLD +
@@ -707,4 +728,4 @@ console.log('resource_closure_ok: ' + (report.summary.resource_closure_ok ? GREE
 console.log('');
 
 // 退出码：0 = 全部通过，1 = 仅 WARN（可接受），2 = 有 ERROR（阻断）
-pr
+process.exit(exitCode);

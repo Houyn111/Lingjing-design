@@ -84,7 +84,14 @@ AI **必须**按以下顺序执行，严禁跳步：
 - **严禁样式污染**：禁止在 HTML 中用 `<style>` 定义布局/组件/场景样式；`style="..."` 中禁止硬编码颜色、间距、字号等值。
 - **严禁命名自定义**：禁止输出 `.my-sidebar`、`.dashboard-container`、`.metric-card`、`.global-filter-bar` 等自造近似类；必须命中 `data/class_registry.json`。
 - **严禁图表空转**：PRD 要求图表时，禁止只输出 `chart-placeholder` 占位；必须给出真实 ECharts DOM + 初始化逻辑。
-- **严禁图表默认色盘漂移**：禁止裸 `echarts.init()` 与库默认配色；必须通过 `LingJingChart.init()` 并绑定灵境 Token 色板。
+- **严禁图表默认色盘漂移**：禁止裸 `echarts.init()` 与库默认配色；必须通过 `LingJingChart.init()` 并绑定灵境 Token 色板。违反此项触发 `bare_echarts_init: ERROR`。
+  ```js
+  // ❌ 触发 bare_echarts_init: ERROR
+  const chart = echarts.init(document.getElementById('myChart'));
+
+  // ✅ 正确写法
+  const chart = LingJingChart.init(document.getElementById('myChart'), 'b_system');
+  ```
 - **严禁 Demo 修饰类泄漏**：业务页禁止直接使用 `*-demo-*` 或 `type=demo_only` 类。
 - **严禁无 PRD 套词**：禁止不读需求就机械替换模板文案。
 - **严禁表格溢出**：超宽表格必须放在 `data-table-container` 中，并具备横向滚动保护。
@@ -115,8 +122,10 @@ AI **必须**按以下顺序执行，严禁跳步：
 - 若当前会话已有 `ux_spec`：以其 `pages / zones / component_roles` 为准进行 UI 落地。
 - 若当前会话无 `ux_spec`：可直接按业务 PRD 映射，但摘要中需说明“本次未经 UX 技能包输出”。
 - 必须展示“文件取证 + 资源落地 + 类名命中 + 审计结果”的证据链。
+- 必须明确给出 audit 证据：`audit_command`、`audit-report.json` 路径、`delivery_gate`、`audit_exit_code`；缺一项都不能声称“已按技能包通过验收”。
 - 必须输出 `scene_coverage_matrix.yml.decision_matrix.audit_contract.required_summary_fields` 要求的结构化摘要字段。
 - 必须补充运行态字段：`runtime_icon_ready`、`runtime_chart_ready`、`runtime_table_scroll_ready`、`runtime_overlay_chain_ready`（不适用项标注 `N/A`）。
+
 
 ### 0.0.6 资源闭环与交付完整性硬约束 (Resource & Delivery Protocol)
 

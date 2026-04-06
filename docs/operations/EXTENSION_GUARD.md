@@ -105,7 +105,52 @@
 - 当同一页面既包含 dashboard/workspace 视图，又包含助手模块时，必须 stop&ask：
   - “用户在该页最常做的第一件事，是浏览/操作列表或仪表盘，还是与助手对话并让其 orchestrate 后续操作？”
   - “若拆成‘后台页面 + 助手工作台两页’，业务方是否可以接受？”
-- 在没有明确说明“对话 orchestrate”为主的情况下，若页面仍具备完整 dashboard/workspace 价值，应优先判为 `scene = b_system`（助手作为组件/浮层），而非将整页切换为 `ai_assistant`。
+- 在没有明确说明”对话 orchestrate”为主的情况下，若页面仍具备完整 dashboard/workspace 价值，应优先判为 `scene = b_system`（助手作为组件/浮层），而非将整页切换为 `ai_assistant`。
+
+### 1.8.1 ai_assistant 命中后落地骨架约束（Composition Boundary）
+
+> 一旦场景判定为 `scene = ai_assistant`，以下骨架与扩展边界必须强制执行。
+
+**必须保留的框架骨架**（与 `b_system` 完全一致，不得替换）：
+
+```
+b-layout-sidebar > b-sidebar + b-main > b-header + b-content
+```
+
+- 不得将 `b-layout-sidebar / b-sidebar / b-main / b-header` 替换或省略；
+- 助手工作台的所有功能区域，必须落在 `.b-content` 内部，而不是另起根容器。
+
+**合法扩展出口**（仅限 `.b-content` 内部）：
+
+| 扩展元素 | 官方类名 | 说明 |
+|---|---|---|
+| 对话消息流 | `.message-bubble` | 消息气泡，用于用户 / AI 对话 |
+| 工具调用卡片 | `.tool-call-card` | 工具调用日志展示 |
+| 任务状态卡片 | `.task-status-card` | 任务进度 / 执行状态 |
+| 自定义扩展 | `.pj-b-ai-{component}` | 项目前缀类，仅限在 `.b-content` 内，样式值必须全用 CSS Token |
+
+**禁止自造类名（典型反例）**：
+
+以下类名在审计中触发 `unknown_classes: ERROR`，一律禁止出现：
+
+- `.ai-workspace`、`.ai-chat-pane`、`.ai-sidebar`
+- `.message-bubble-ai`、`.message-avatar-ai`、`.ai-message`
+- `.action-btn-primary`、`.chat-container`、`.chat-input-area`
+- 任何以 `.ai-*` 开头、且不在 `class_registry.json` 中的自造类
+
+**`<style>` 块禁止规则**：
+
+- 命中 `ai_assistant` 场景后，禁止写 `<style>` 块定义任何骨架类（`b-layout-sidebar`、`b-sidebar` 等）的样式；
+- 禁止写 `<style>` 块为自造类名定义整页样式；
+- 若需扩展视觉，必须通过项目 CSS 文件引入，而非内联 `<style>`。
+
+**检查信号**（审计脚本同时覆盖）：
+
+若生成的 `ai_assistant` 页面中出现以下情况，视为 Composition Boundary 被突破：
+
+- `b-layout-sidebar / b-sidebar / b-main / b-header` 任一缺失 → `frame_shell_missing: ERROR`
+- 存在 `<style>` 块定义布局或组件样式 → `style_tag_leak: ERROR`
+- 存在 `class_registry.json` 中未收录的类名（`ai-workspace` 等）→ `unknown_classes: ERROR`
 
 ### 1.9 presentation vs website 场景边界（基础规则）
 - 当需求中同时出现：
@@ -292,6 +337,22 @@
   - 通过文件路径推断 layout_mode，当 `layout_mode = 1` 时检查是否存在 `topbar-hud`；
   - 若未检测到，则触发 `ue5_mode1_hud_missing`（ERROR），提示“单 HUD 模式未检测到 HUD，建议改用 minimal overlay 或补齐 HUD”。
 
+### 3.11 ai_assistant 场景命中后禁止整页自造 demo
+
+- **问题模式**：AI 命中 `scene = ai_assistant` 后，倾向于生成一套完全自造的类名体系（`ai-workspace`、`ai-chat-pane`、`message-bubble-ai` 等），并用 `<style>` 块定义整页样式，彻底绕开官方框架层与组件体系。
+- **本质**：Composition Boundary 被突破——有骨架类 intent（”要做助手页”），但实现时整页变成未受约束的 demo。
+- **直接禁止**：
+  - 禁止用自造类名（如 `.ai-workspace`）作为 ai_assistant 页面的根容器或主布局容器；
+  - 禁止用 `<style>` 块为自造类名构建整页视觉体系（等同于 `style_tag_leak: ERROR`）；
+  - 禁止省略 `b-layout-sidebar / b-sidebar / b-main / b-header` 骨架（等同于 `frame_shell_missing: ERROR`）；
+  - 禁止在页面中混入 50 个以上未注册类名（达到此量级，说明整页已自造，而非规范扩展）。
+- **正确路径**（见 §1.8.1）：
+  1. 保留 `b-layout-sidebar + b-sidebar + b-main + b-header` 框架层；
+  2. 在 `.b-content` 内用 `.message-bubble` / `.tool-call-card` / `.task-status-card` 承载对话功能；
+  3. 项目级新增组件使用 `.pj-b-ai-{component}` 前缀，样式在项目 CSS 中定义（不含 `<style>` 块），且值全部引用 CSS Token；
+  4. 运行 audit，修复所有 `frame_shell_missing`、`style_tag_leak`、`unknown_classes` ERROR 后方可交付。
+- **审计脚本行为**：`ai_assistant` 场景已在 `skill-audit.js` 的 `detectSceneFromDom` 中优先识别（先于 `b_system`）；`frame_shell_missing` 检查对 `ai_assistant` 与 `b_system` 使用相同骨架规则，确保框架层不会因场景切换而被绕过。
+
 ---
 
-通过本 Guard 协议，Phase 1 的 `b_system` 与 `ue5_overlay` 中间层可以在不增加复杂 schema 的前提下，明确哪些扩展可以放心自动决策，哪些升级必须停下与人类确认，哪些行为则需要直接拒绝，从而减少 Claude Code / AI 在关键决策上的“自由脑补空间”。
+通过本 Guard 协议，Phase 1 的 `b_system` 与 `ue5_overlay` 中间层可以在不增加复杂 schema 的前提下，明确哪些扩展可以放心自动决策，哪些升级必须停下与人类确认，哪些行为则需要直接拒绝，从而减少 Claude Code / AI 在关键决策上的”自由脑补空间”。

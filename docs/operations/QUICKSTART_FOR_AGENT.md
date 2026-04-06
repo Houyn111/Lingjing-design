@@ -93,9 +93,11 @@ level       = <level_1|level_2|level_3>
 template    = <参考模板路径或 "none"，必须与 matrix/router 一致>
 frame_shell = <必须保留的骨架类组合，例如 b-layout-sidebar + b-sidebar + b-main + b-header>
 class_check = <已在 data/class_registry.json 中校验所有计划输出的类名>
+style_check = 本次 HTML 不含任何 <style> 块；图表若有，已规划使用 LingJingChart.init() 而非裸 echarts.init()
 ```
 
-> 如果你无法填完整上面任意一项，禁止继续写 HTML，而应先补充取证步骤（多读文件 / 多问问题）。
+> 如果你无法填完整上面任意一项，禁止继续写 HTML，而应先补充取证步骤（多读文件 / 多问问题）。  
+> `style_check` 必须为肯定句；若计划使用 `<style>` 块，必须在此说明具体原因并引用允许例外的规则条款，否则视为违规。
 
 4. **框架层先行 + 资源落地**
    - 先输出 B 端或 UE5 的框架层骨架：
@@ -115,9 +117,16 @@ class_check = <已在 data/class_registry.json 中校验所有计划输出的类
    - **Level 3**：规范指导下的场景扩展
      - 在保留场景框架层的前提下，说明哪些信息架构/模块是对规范的扩展。
 
-6. **运行审计并输出摘要**
+6. **运行审计并输出摘要（硬卡点）**
    - 必须运行：
      - `node scripts/skill-audit.js <html-file> --scene b_system|ue5_overlay`
+   - **audit FAIL（exit=2）时，禁止在回复中出现任何”已完成””已生成””可以使用”等交付性结论；必须先修复所有 ERROR，重跑 audit 直到 exit=0，才允许给出交付摘要。**
+   - 验证 / 验收任务里，不能只口头说”跑过 audit”；必须在回复里带出：
+     - `audit_command`
+     - `audit-report.json` 路径
+     - `delivery_gate`
+     - `audit_exit_code`
+     - `blocking_error_checks`（若为空写 `[]`）
    - 在回复末尾给出 3–5 行结构化摘要，至少包含：
      - `scene_id`
      - `chosen_level`
@@ -125,6 +134,7 @@ class_check = <已在 data/class_registry.json 中校验所有计划输出的类
      - `missing_key_modules_count`
      - `retained_frame_shell`
      - `resource_closure_ok`
+
 
 ---
 
