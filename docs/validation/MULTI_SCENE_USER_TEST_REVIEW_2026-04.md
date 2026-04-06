@@ -55,11 +55,11 @@
 **判断**：场景方向基本稳定，表达力还不够。
 
 **具体问题**：
-- 出现 `website-cta-content`，audit 报 `unknown_classes: ERROR`；该类名是"未注册"还是"registry 漏收"尚未确认，待对照 dist CSS 核查后定性
+- 出现 `website-cta-content`，audit 报 `unknown_classes: ERROR`；已对照 `components/dist/lingjing-core-website.css` 与 `data/class_registry.json` 核查，**确认为 AI 自造类名**，dist CSS 与 registry 均无此类名，属于 §0.0.2 命名自定义违规
 - 大量 inline style 含硬编码布局值（`grid-template-columns`、`text-align`、`margin-top`）
 - 页面结构方向对，但高级感 / 微交互（顶栏模糊、hover ripple）不稳定出现
 
-**问题根源层**：类名状态待确认（自造 or 漏收）+ 表达能力不足
+**问题根源层**：AI 自造类名（命名自定义违规）+ 表达能力不足
 
 ---
 
@@ -217,7 +217,7 @@
 
 - **主线 A**：把 audit 结论接回交付卡点——在 SKILL.md / QUICKSTART_FOR_AGENT 中明确"audit FAIL = 禁止继续交付"，区分"audit 未触发"与"触发了但被忽略"两类缺口，分别收口
 - **主线 B**：补 ai_assistant 的 composition boundary——明确命中场景后哪些骨架必须保留、哪些是合法扩展出口、哪些类名属于禁止自造
-- **主线 B**：确认 `website-cta-content` 的类名状态（对照 dist CSS 核查），若是漏收则补录 registry，若是自造则在反例说明中标注
+- **主线 B**：~~确认 `website-cta-content` 的类名状态~~（已核查：确认为 AI 自造类名，dist CSS / registry 均无，已在 §3.2 定性标注）✅
 - **主线 B**：补图表接入正确路径的代码示例（`LingJingChart.init()` vs 直接 `echarts.init()`）
 
 ### 不做

@@ -353,6 +353,31 @@ b-layout-sidebar > b-sidebar + b-main > b-header + b-content
   4. 运行 audit，修复所有 `frame_shell_missing`、`style_tag_leak`、`unknown_classes` ERROR 后方可交付。
 - **审计脚本行为**：`ai_assistant` 场景已在 `skill-audit.js` 的 `detectSceneFromDom` 中优先识别（先于 `b_system`）；`frame_shell_missing` 检查对 `ai_assistant` 与 `b_system` 使用相同骨架规则，确保框架层不会因场景切换而被绕过。
 
+### 3.12 ue5_overlay 场景禁止用 `<style>` 块重定义官方规范类
+
+- **问题模式**：AI 在生成 UE5 Overlay 页面时，虽然使用了官方骨架类（`.ue5-overlay-root`、`.ue5-overlay-background`、`body` 等），却同时在 `<style>` 块中对这些类重新定义或覆写样式，导致 `style_tag_leak: ERROR`。
+- **本质**：官方规范类的视觉定义已在 `lingjing-core-ue5-overlay.css` 中完整给出；在 HTML 内再写 `<style>` 是对”骨架不可侵入”原则的直接违反。
+
+**直接禁止**：
+
+- 禁止在 `<style>` 块中重定义以下类（或其子类）的任何属性：
+  - `body`、`.ue5-overlay-root`、`.ue5-overlay-background`、`.ue5-overlay-viewport`
+  - `.ue5-overlay-safe-area`、`.topbar-hud`、`.detail-panel`、`.alert-center`
+  - `.layer-switcher`、`.world-marker`（world-marker 位置坐标用 `style=””` 内联属性，不是 `<style>` 块）
+- 禁止为自造类名（如 `.my-ue5-panel`）写 `<style>` 块替换上述规范类的布局角色
+
+**合法扩展路径**：
+
+1. **内容扩展**：在 `.detail-panel__body` / `.detail-panel__section` / `.alert-center__list` 等官方容器内部补充字段，不需要新类名
+2. **项目前缀扩展**：新增视觉模块使用 `.pj-ue5-{component}` 前缀类，样式在项目 CSS 文件中定义，**不在 HTML 内写 `<style>` 块**，值全部引用 CSS Token
+3. **world-marker 位置**：唯一受控例外——`.world-marker` 的 `top` / `left` / `transform` 允许以 `style=””` 内联属性表达三维坐标，不视为污染
+
+**审计脚本行为**：
+
+- `skill-audit.js` 的 `style_tag_leak` 检查对 `ue5_overlay` 场景有效；
+- 若 HTML 中存在任何 `<style>` 块，不论内容是否重定义官方类，均触发 `style_tag_leak: ERROR`；
+- 修复方式：删除 `<style>` 块，将需要的项目样式移入项目 CSS 文件，或改用 Token 内联属性。
+
 ---
 
 通过本 Guard 协议，Phase 1 的 `b_system` 与 `ue5_overlay` 中间层可以在不增加复杂 schema 的前提下，明确哪些扩展可以放心自动决策，哪些升级必须停下与人类确认，哪些行为则需要直接拒绝，从而减少 Claude Code / AI 在关键决策上的”自由脑补空间”。

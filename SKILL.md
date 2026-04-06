@@ -81,7 +81,28 @@ AI **必须**按以下顺序执行，严禁跳步：
 
 - **严禁路径漂移**：默认禁止新建并行“验证子项目”；优先落在调用方现有项目结构内。
 - **严禁口头复现**：未落盘文件前，禁止声称“已按规范完成”。
-- **严禁样式污染**：禁止在 HTML 中用 `<style>` 定义布局/组件/场景样式；`style="..."` 中禁止硬编码颜色、间距、字号等值。
+- **严禁样式污染**：禁止在 HTML 中用 `<style>` 定义布局/组件/场景样式；`style="..."` 中禁止硬编码颜色、间距、字号等值。如确需内联样式，必须全部用 CSS Token：
+  ```html
+  <!-- ❌ 硬编码 → 触发 inline_style_leak: WARN/ERROR -->
+  <div style="padding: 16px; color: #0F172A; background: rgba(28,102,196,0.08);">
+
+  <!-- ✅ Token 替换 → 合规 -->
+  <div style="padding: var(--spacing-md); color: var(--theme-text-primary); background: var(--bg-card);">
+  ```
+  **常用 inline Token 速查**（完整表见 `docs/reference/css-token-reference.md`）：
+
+  | 硬编码值（常见） | Token 替换 |
+  |---|---|
+  | `padding: 4px` / `8px` / `16px` / `24px` / `32px` | `var(--spacing-xs/sm/md/lg/xl)` |
+  | `border-radius: 6px` / `8px` / `12px` | `var(--radius-sm/md/lg)` |
+  | `color: #0F172A`（深色正文） | `var(--theme-text-primary)` |
+  | `color: #64748B`（次级说明） | `var(--theme-text-secondary)` |
+  | `background: #fff` / 深色卡片背景 | `var(--bg-card)` |
+  | `background: rgba(28,102,196,0.08)` | `var(--bg-glass)` |
+  | `border: 1px solid rgba(28,102,196,0.15)` | `var(--glass-border)` |
+  | `color: #22C55E`（成功绿） | `var(--success-base)` |
+  | `color: #F59E0B`（警告黄） | `var(--warning-base)` |
+  | `color: #EF4444`（错误红） | `var(--error-base)` |
 - **严禁命名自定义**：禁止输出 `.my-sidebar`、`.dashboard-container`、`.metric-card`、`.global-filter-bar` 等自造近似类；必须命中 `data/class_registry.json`。
 - **严禁图表空转**：PRD 要求图表时，禁止只输出 `chart-placeholder` 占位；必须给出真实 ECharts DOM + 初始化逻辑。
 - **严禁图表默认色盘漂移**：禁止裸 `echarts.init()` 与库默认配色；必须通过 `LingJingChart.init()` 并绑定灵境 Token 色板。违反此项触发 `bare_echarts_init: ERROR`。
